@@ -92,7 +92,7 @@ namespace Match3.EditorTools
         private static void Build(BuildTarget target, string path, BuildOptions options)
         {
             var settings = ProjectSetup.Settings();
-            var saved = JsonUtility.ToJson(settings);
+            string saved = JsonUtility.ToJson(settings), savedAdMob = File.Exists(ProjectSetup.AdMobSettingsPath) ? File.ReadAllText(ProjectSetup.AdMobSettingsPath) : null;
             try
             {
                 // значения из окружения попадают в сборку, но не остаются в файле проекта
@@ -121,6 +121,12 @@ namespace Match3.EditorTools
                 JsonUtility.FromJsonOverwrite(saved, settings);
                 EditorUtility.SetDirty(settings);
                 AssetDatabase.SaveAssets();
+                // сюда Apply записал настоящие номера AdMob: в открытом репозитории им не место
+                if (savedAdMob != null)
+                {
+                    File.WriteAllText(ProjectSetup.AdMobSettingsPath, savedAdMob);
+                    AssetDatabase.ImportAsset(ProjectSetup.AdMobSettingsPath, ImportAssetOptions.ForceUpdate);
+                }
             }
         }
     }

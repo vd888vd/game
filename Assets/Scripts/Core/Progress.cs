@@ -31,6 +31,8 @@ namespace Match3.Core
         public bool music = true;
         /// <summary>День, когда колесо дня уже крутили: ГГГГ-ММ-ДД.</summary>
         public string daily = "";
+        /// <summary>Призовая игра, которую начислили, но ещё не доиграли: номер из BonusGame плюс один, 0 значит ничего.</summary>
+        public int owed;
         public int hammer = 2, wind = 1, shuffle = 1;
         public int rocket = 1, bomb = 1, rainbow = 1;
     }
@@ -82,13 +84,20 @@ namespace Match3.Core
             int n = Data.level;
             bool hard = Level.IsHard(n);
             var r = new Reward { Level = n, Stars = hard ? 2 : 1, Coins = 40 + movesLeft * 5 + (hard ? 40 : 0), Bonus = n % 2 == 0 };
-            if (r.Bonus) r.Game = BonusOrder[(n / 2 - 1) % BonusOrder.Length];
+            if (r.Bonus) Owe(r.Game = BonusOrder[(n / 2 - 1) % BonusOrder.Length]);
             Data.level++;
             Data.stars += r.Stars;
             Data.coins += r.Coins;
             r.Streak = Data.streak = Math.Min(MaxStreak, Data.streak + 1);
             return r;
         }
+
+        /// <summary>Призовая игра ждёт игрока, даже если приложение закроют раньше, чем он заберёт приз.</summary>
+        public BonusGame? Owed => Data.owed > 0 && Data.owed <= 4 ? (BonusGame)(Data.owed - 1) : (BonusGame?)null;
+        private void Owe(BonusGame g) { Data.owed = (int)g + 1; }
+
+        /// <summary>Призы призовой игры начислены, больше она ничего не должна.</summary>
+        public void Settle(List<Prize> won) { foreach (var p in won) Give(p); Data.owed = 0; }
 
         /// <summary>Игрок сдался или вышел из уровня.</summary>
         public void BreakStreak() { Data.streak = 0; }
@@ -151,6 +160,6 @@ namespace Match3.Core
 
         public static string Day(DateTime now) => now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
         public bool DailyReady(DateTime now) => Data.daily != Day(now);
-        public void TakeDaily(DateTime now) { Data.daily = Day(now); }
+        public void TakeDaily(DateTime now) { Data.daily = Day(now); Owe(BonusGame.Wheel); }
     }
 }

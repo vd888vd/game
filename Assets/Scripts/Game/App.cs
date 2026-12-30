@@ -62,6 +62,7 @@ namespace Match3.Game
             Canvas.ForceUpdateCanvases();
             Measure();
             home.Open();
+            if (Progress.Owed is BonusGame owed) bonus.Open(owed, true, GoHome); // приложение закрыли до приза
             ads.Begin();
         }
 

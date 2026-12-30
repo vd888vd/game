@@ -18,6 +18,7 @@ public static class Program
         Tour(new Player(root, output, 1170, 2532, 141, 102), "phone");
         Sizes(root, output);
         PlayMany(root, output);
+        Owed(root, output);
         Console.WriteLine(problems == 0 ? "Экраны проверены, ошибок нет" : "Ошибок: " + problems);
         return problems == 0 ? 0 : 1;
     }
@@ -151,6 +152,15 @@ public static class Program
         for (int i = 0; i < 12; i++) for (int j = i + 1; j < 12 && !p.Sees("Сыграть ещё"); j++) { p.Touch(Card(i)); p.Touch(Card(j)); if (i == 0 && j == 3) p.Shot("bonus-pairs"); p.Wait(.75f); }
         Check(p.WaitFor(() => p.Sees("Сыграть ещё"), 40), "пары не закончились"); p.Press("Закрыть");
         Check(p.App.AtHome, "после тренировок не вернулись в сад");
+    }
+
+    /// <summary>Приложение закрыли до приза: при новом запуске призовая игра открывается сама, приз выдаётся один раз.</summary>
+    private static void Owed(string root, string output)
+    {
+        var p = new Player(root, output, 1170, 2532, 141, 102, Save(d => { d.level = 3; d.owed = (int)BonusGame.Wheel + 1; }));
+        p.Wait(.6f); Check(p.Sees("Крутить"), "обещанная игра не открылась при запуске");
+        p.Press("Крутить"); Check(p.WaitFor(() => p.Sees("Забрать"), 12), "колесо не остановилось"); p.Press("Забрать");
+        Check(p.App.AtHome && p.App.Progress.Owed == null, "после приза игра всё ещё должна приз");
     }
 
     /// <summary>Проигрыш: окно, докупленные ходы, сдача.</summary>

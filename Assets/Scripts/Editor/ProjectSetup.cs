@@ -16,7 +16,7 @@ namespace Match3.EditorTools
     public static class ProjectSetup
     {
         public const string SettingsPath = "Assets/Settings/GameSettings.asset";
-        private const string AdMobSettingsPath = "Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset";
+        public const string AdMobSettingsPath = "Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset";
         private const string AtlasPath = "Assets/Settings/Sprites.spriteatlasv2";
         private const string DoneKey = "match3-setup-done";
 
@@ -127,12 +127,23 @@ namespace Match3.EditorTools
         private static void Atlas()
         {
             EditorSettings.spritePackerMode = SpritePackerMode.SpriteAtlasV2;
-            if (File.Exists(AtlasPath)) return;
-            var folders = new UnityEngine.Object[] { Folder("Tiles"), Folder("Board"), Folder("Fx"), Folder("Icons"), Folder("Ui") };
-            var atlas = new SpriteAtlasAsset();
-            atlas.Add(folders);
-            SpriteAtlasAsset.Save(atlas, AtlasPath);
-            AssetDatabase.ImportAsset(AtlasPath);
+            if (!File.Exists(AtlasPath))
+            {
+                var folders = new UnityEngine.Object[] { Folder("Tiles"), Folder("Board"), Folder("Fx"), Folder("Icons"), Folder("Ui") };
+                var atlas = new SpriteAtlasAsset();
+                atlas.Add(folders);
+                SpriteAtlasAsset.Save(atlas, AtlasPath);
+                AssetDatabase.ImportAsset(AtlasPath);
+            }
+            // Image рисует прямоугольник картинки целиком: повёрнутые и плотно уложенные соседи попали бы в кадр
+            var importer = AssetImporter.GetAtPath(AtlasPath) as SpriteAtlasImporter;
+            if (importer == null) { Debug.LogWarning("Атлас не создан: " + AtlasPath); return; }
+            var packing = importer.packingSettings;
+            if (!packing.enableRotation && !packing.enableTightPacking) return;
+            packing.enableRotation = false;
+            packing.enableTightPacking = false;
+            importer.packingSettings = packing;
+            importer.SaveAndReimport();
         }
 
         private static UnityEngine.Object Folder(string name) => AssetDatabase.LoadAssetAtPath<DefaultAsset>("Assets/Art/" + name);

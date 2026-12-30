@@ -118,7 +118,7 @@ namespace Match3.Game
             if (won.Count > 0) { Sound.Play("win"); Fx.Confetti(); }
             if (real)
             {
-                foreach (var p in won) app.Progress.Give(p);
+                app.Progress.Settle(won);
                 app.Save();
                 EndButton(won.Count > 0 ? "Забрать" : "Дальше", 118, false, Close);
                 yield break;

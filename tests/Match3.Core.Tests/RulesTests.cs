@@ -145,5 +145,20 @@ public class RulesTests
         Assert.Equal(20, Progress.Garden.Sum(t => t.Stars));
     }
 
+    /// <summary>Приложение закрыли между победой и призом: игра с призом не пропадает и не начисляется дважды.</summary>
+    [Fact]
+    public void OwedPrizeSurvivesRestart()
+    {
+        var p = new Progress(null);
+        p.Win(0); Assert.Null(p.Owed);
+        var r = p.Win(0); Assert.True(r.Bonus); Assert.Equal(r.Game, p.Owed);
+        p = new Progress(p.Data); Assert.Equal(r.Game, p.Owed);
+        int coins = p.Data.coins;
+        p.Settle(new List<Prize> { Prize.Coins }); Assert.Equal(coins + 50, p.Data.coins); Assert.Null(p.Owed);
+        p.TakeDaily(new DateTime(2027, 1, 5)); Assert.Equal(BonusGame.Wheel, p.Owed);
+        p.Settle(new List<Prize>()); Assert.Null(p.Owed);
+        p.Reset(); Assert.Null(p.Owed);
+    }
+
     private static Reward Skip(Progress p, int level) { Reward r = default; while (p.Data.level <= level) r = p.Win(0); return r; }
 }
