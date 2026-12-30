@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     name: APK и AAB
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
       UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}

@@ -15,7 +15,7 @@ concurrency:
 jobs:
   unity:
     name: Проект Xcode из Unity
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
       UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
