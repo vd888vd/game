@@ -53,7 +53,7 @@ namespace Match3.Game
             sound = Sound.Create(gameObject, assets);
             sound.Apply(Progress.Data.sound, Progress.Data.music);
             BuildCanvas();
-            ads = AdServices.Create(settings.admobAndroidInterstitial, settings.admobIosInterstitial);
+            ads = AdServices.Create(new AdUnits(settings.admobAndroidInterstitial, settings.admobAndroidRewarded), new AdUnits(settings.admobIosInterstitial, settings.admobIosRewarded));
         }
 
         private void Start()
@@ -115,6 +115,7 @@ namespace Match3.Game
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.Escape)) Back();
+            if (videoLoaded != null && ads.RewardReady) { var show = videoLoaded; videoLoaded = null; show(); }
             if (canvas.rect.size == lastSize && Screen.safeArea == lastSafe) return;
             Measure();
             if (home.gameObject.activeSelf) home.Open();
@@ -214,25 +215,60 @@ namespace Match3.Game
             new SheetButton("В сад", () => next(GoHome), true, false, true));
         }
 
-        /// <summary>Ролик после проигрыша, если он загружен; closed вызывается всегда.</summary>
-        public void ShowLossAd(Action closed)
+        /// <summary>
+        /// Окно «Ходы закончились»: ролик за ходы, монеты или сдаться. more(true): ходы пришли за ролик.
+        /// waiting: игрок закрыл ролик раньше времени, и новый ещё загружается, кнопка пока серая.
+        /// </summary>
+        public void AskExtraMoves(List<Goal> goals, bool offerVideo, Action<bool> more, bool waiting = false)
         {
-            if (!ads.Ready) { closed(); return; }
-            Sound.Mute(true);
-            ads.Show(() => { Sound.Mute(false); closed(); });
-        }
-
-        public void AskExtraMoves(List<Goal> goals, Action more)
-        {
+            bool ready = offerVideo && ads.RewardReady;
+            var buttons = new List<SheetButton>();
+            if (ready || offerVideo && waiting) buttons.Add(new SheetButton($"+{Progress.ExtraMoves} ходов за ролик", () => WatchForMoves(goals, more), false, !ready));
+            buttons.Add(new SheetButton($"+{Progress.ExtraMoves} ходов за {Progress.ExtraMovesPrice} монет", () => { videoLoaded = null; Progress.Spend(Progress.ExtraMovesPrice); Save(); more(false); }, false, Progress.Data.coins < Progress.ExtraMovesPrice));
+            buttons.Add(new SheetButton("Сдаться", GiveUp, true));
             Popup.Show("Ходы закончились", s =>
             {
                 s.Hog(HogMood.Sad);
                 s.Text("Осталось собрать:");
                 s.Icons(GoalIcons(goals, true));
                 s.Text("У вас монет: " + Progress.Data.coins);
-            },
-            new SheetButton($"+{Progress.ExtraMoves} ходов за {Progress.ExtraMovesPrice}", () => { Progress.Spend(Progress.ExtraMovesPrice); Save(); more(); }, false, Progress.Data.coins < Progress.ExtraMovesPrice),
-            new SheetButton("Сдаться", () => { Progress.BreakStreak(); Save(); Intro(); }, true));
+            }, buttons.ToArray());
+            videoLoaded = waiting && !ready ? () => AskExtraMoves(goals, true, more, true) : (Action)null;
+        }
+
+        /// <summary>Что сделать, когда новый ролик загрузится: окно пересобирается, и серая кнопка оживает на том же месте.</summary>
+        private Action videoLoaded;
+
+        private void WatchForMoves(List<Goal> goals, Action<bool> more)
+        {
+            videoLoaded = null;
+            Sound.Mute(true);
+            ads.ShowReward(earned =>
+            {
+                Sound.Mute(false);
+                if (!earned) { AskExtraMoves(goals, true, more, true); return; } // закрыли раньше или сбой: ничего не потеряно
+                Progress.AdSeen();
+                Save();
+                more(true);
+            });
+        }
+
+        /// <summary>Попытка закончена. Только здесь и только иногда бывает полноэкранная реклама: в начале уровня её нет никогда.</summary>
+        private void GiveUp()
+        {
+            videoLoaded = null;
+            bool due = Progress.GiveUp(settings.adFromLevel, settings.adEveryLosses);
+            Save();
+            if (!due || !ads.Ready) { Intro(); return; }
+            // пауза без кнопок, чтобы никто не нажал на рекламу случайно
+            Popup.Show("Попытка окончена", s => { s.Hog(HogMood.Sad); s.Text("Сейчас будет реклама."); });
+            Tweens.Later(this, 1500, () =>
+            {
+                Sound.Mute(true);
+                Progress.AdSeen();
+                Save();
+                ads.Show(() => { Sound.Mute(false); Intro(); });
+            });
         }
 
         public void AskQuit()

@@ -33,6 +33,8 @@ namespace Match3.Core
         public string daily = "";
         /// <summary>Призовая игра, которую начислили, но ещё не доиграли: номер из BonusGame плюс один, 0 значит ничего.</summary>
         public int owed;
+        /// <summary>Сколько раз игрок сдался с последней рекламы: полноэкранной или ролика за ходы.</summary>
+        public int losses;
         public int hammer = 2, wind = 1, shuffle = 1;
         public int rocket = 1, bomb = 1, rainbow = 1;
     }
@@ -99,8 +101,22 @@ namespace Match3.Core
         /// <summary>Призы призовой игры начислены, больше она ничего не должна.</summary>
         public void Settle(List<Prize> won) { foreach (var p in won) Give(p); Data.owed = 0; }
 
-        /// <summary>Игрок сдался или вышел из уровня.</summary>
+        /// <summary>Игрок вышел из уровня.</summary>
         public void BreakStreak() { Data.streak = 0; }
+
+        /// <summary>
+        /// Игрок нажал «Сдаться». true: пора показать полноэкранную рекламу. До уровня fromLevel проигрыши не считаются.
+        /// Счёт начинается заново только после показа, поэтому без интернета реклама просто переносится на следующий проигрыш.
+        /// </summary>
+        public bool GiveUp(int fromLevel, int every)
+        {
+            BreakStreak();
+            if (Data.level < fromLevel || every <= 0) return false;
+            return ++Data.losses >= every;
+        }
+
+        /// <summary>Игрок посмотрел рекламу любого вида: до следующей полноэкранной снова полный счёт.</summary>
+        public void AdSeen() { Data.losses = 0; }
 
         public bool Spend(int coins)
         {

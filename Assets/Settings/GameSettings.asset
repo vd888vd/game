@@ -19,6 +19,10 @@ MonoBehaviour:
   buildNumber: 1
   admobAndroidApp: ca-app-pub-3940256099942544~3347511713
   admobAndroidInterstitial: ca-app-pub-3940256099942544/1033173712
+  admobAndroidRewarded: ca-app-pub-3940256099942544/5224354917
   admobIosApp: ca-app-pub-3940256099942544~1458002511
   admobIosInterstitial: ca-app-pub-3940256099942544/4411468910
+  admobIosRewarded: ca-app-pub-3940256099942544/1712485313
+  adFromLevel: 20
+  adEveryLosses: 3
   privacyPolicyUrl: 

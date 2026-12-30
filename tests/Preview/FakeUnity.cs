@@ -72,7 +72,7 @@ namespace UnityEngine
         public static void InitState(int s) { r = new System.Random(s); }
         public static float value => (float)r.NextDouble(); public static int Range(int a, int b) => r.Next(a, b); public static float Range(float a, float b) => a + (b - a) * value;
     }
-    public static class Time { public static float deltaTime = 1 / 60f, time, realtimeSinceStartup; }
+    public static class Time { public static float deltaTime = 1 / 60f, unscaledDeltaTime = 1 / 60f, time, realtimeSinceStartup; }
     public static class Debug { public static readonly List<string> Log_ = new List<string>(); public static bool isDebugBuild => true; public static void Log(object o) { Console.WriteLine(o); } public static void LogWarning(object o) { Log_.Add("" + o); Console.WriteLine("ПРЕДУПРЕЖДЕНИЕ " + o); } }
     public enum KeyCode { Escape }
     public static class Input { public static bool multiTouchEnabled; public static bool Escape; public static bool GetKeyDown(KeyCode k) => Escape; }

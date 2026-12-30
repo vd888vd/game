@@ -23,7 +23,7 @@ namespace Match3.Game
         private Match match;
         private int selected = -1;
         private Booster? aim;
-        private bool busy, adShown;
+        private bool busy, videoUsed;
         private Tween tipTimer, hintTimer, lowPulse;
         private static readonly string[] ToolArt = { "hammer", "wind", "shuffle" };
 
@@ -42,7 +42,7 @@ namespace Match3.Game
         {
             int number = app.Progress.Data.level;
             match = new Match(app.Levels.Get(number), Rng.FromClock(), gifts);
-            adShown = false; aim = null; selected = -1; Playing = true; busy = true;
+            videoUsed = false; aim = null; selected = -1; Playing = true; busy = true;
             StopAllCoroutines();
             Layout();
             view.Appear();
@@ -333,15 +333,9 @@ namespace Match3.Game
         {
             Fx.Text(view.PointAt(3.6f, 3.5f), "Ходы закончились", 32, Color.white);
             yield return Tweens.Wait(1100);
-            if (!adShown)
-            {
-                adShown = true; // не больше одного ролика за попытку
-                bool closed = false;
-                app.ShowLossAd(() => closed = true);
-                while (!closed) yield return null;
-            }
             Sound.Play("lose");
-            app.AskExtraMoves(match.Goals, () => StartCoroutine(Act(match.AddMoves(Progress.ExtraMoves))));
+            // ролик за ходы: один раз за попытку, дальше только монеты
+            app.AskExtraMoves(match.Goals, !videoUsed, video => { videoUsed |= video; StartCoroutine(Act(match.AddMoves(Progress.ExtraMoves))); });
         }
 
         /// <summary>Кнопка «Назад». true: экран её использовал.</summary>

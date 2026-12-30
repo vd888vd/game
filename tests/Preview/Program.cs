@@ -19,6 +19,7 @@ public static class Program
         Sizes(root, output);
         PlayMany(root, output);
         Owed(root, output);
+        AdChecks.Run(root, output, Check);
         Console.WriteLine(problems == 0 ? "Экраны проверены, ошибок нет" : "Ошибок: " + problems);
         return problems == 0 ? 0 : 1;
     }
@@ -174,7 +175,7 @@ public static class Program
             if (Finish(p, "lost", false)) continue;
             p.Shot("lost");
             p.Back(); Check(p.App.Popup.IsOpen, "«Назад» закрыла окно проигрыша");
-            p.Press("+5 ходов за 100"); p.WaitFor(() => !Busy(p), 5);
+            p.Press("+5 ходов за 100 монет"); p.WaitFor(() => !Busy(p), 5);
             Check(m.State == MatchState.Playing && m.Moves == 5 && p.App.Progress.Data.coins == 160, "ходы не докуплены");
             if (!Finish(p, "lost2", false)) { p.Press("Сдаться"); p.Wait(.4f); Check(p.Sees("Уровень 14") && p.App.Progress.Data.streak == 0, "после сдачи нет окна уровня"); }
             return;

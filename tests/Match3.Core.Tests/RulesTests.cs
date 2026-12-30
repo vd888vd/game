@@ -160,5 +160,19 @@ public class RulesTests
         p.Reset(); Assert.Null(p.Owed);
     }
 
+    /// <summary>Полноэкранная реклама: каждый третий проигрыш с 20-го уровня; без показа счёт не сбрасывается.</summary>
+    [Fact]
+    public void AdsAreRare()
+    {
+        var p = new Progress(new SaveData { level = 19, streak = 2 });
+        for (int i = 0; i < 5; i++) Assert.False(p.GiveUp(20, 3));
+        Assert.Equal((0, 0), (p.Data.streak, p.Data.losses));
+        p.Data.level = 20;
+        Assert.Equal(new[] { false, false, true, true }, Enumerable.Range(0, 4).Select(_ => p.GiveUp(20, 3)));
+        p.AdSeen();
+        Assert.Equal(new[] { false, false, true }, Enumerable.Range(0, 3).Select(_ => p.GiveUp(20, 3)));
+        Assert.False(p.GiveUp(20, 0));
+    }
+
     private static Reward Skip(Progress p, int level) { Reward r = default; while (p.Data.level <= level) r = p.Win(0); return r; }
 }

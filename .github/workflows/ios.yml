@@ -48,10 +48,11 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           ADMOB_IOS_APP: ${{ secrets.ADMOB_IOS_APP }}
           ADMOB_IOS_INTERSTITIAL: ${{ secrets.ADMOB_IOS_INTERSTITIAL }}
+          ADMOB_IOS_REWARDED: ${{ secrets.ADMOB_IOS_REWARDED }}
         run: |
           umask 077
           touch build.env
-          for name in APPLE_TEAM_ID ADMOB_IOS_APP ADMOB_IOS_INTERSTITIAL; do
+          for name in APPLE_TEAM_ID ADMOB_IOS_APP ADMOB_IOS_INTERSTITIAL ADMOB_IOS_REWARDED; do
             if [ -n "${!name}" ]; then printf '%s=%s\n' "$name" "${!name}" >> build.env; fi
           done
 

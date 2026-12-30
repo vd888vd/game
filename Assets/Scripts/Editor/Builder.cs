@@ -76,7 +76,8 @@ namespace Match3.EditorTools
             string app = android ? ProjectSetup.Value("ADMOB_ANDROID_APP", s.admobAndroidApp) : ProjectSetup.Value("ADMOB_IOS_APP", s.admobIosApp);
             string unit = android ? ProjectSetup.Value("ADMOB_ANDROID_INTERSTITIAL", s.admobAndroidInterstitial) : ProjectSetup.Value("ADMOB_IOS_INTERSTITIAL", s.admobIosInterstitial);
             if (ProjectSetup.Value("GAME_APPLICATION_ID", s.applicationId).StartsWith("com.example")) return "укажите постоянный applicationId в " + ProjectSetup.SettingsPath;
-            if (app.Contains(TestAdMob) || unit.Contains(TestAdMob)) return "укажите свои номера AdMob, сейчас стоят тестовые";
+            string video = android ? ProjectSetup.Value("ADMOB_ANDROID_REWARDED", s.admobAndroidRewarded) : ProjectSetup.Value("ADMOB_IOS_REWARDED", s.admobIosRewarded);
+            if (app.Contains(TestAdMob) || unit.Contains(TestAdMob) || video.Contains(TestAdMob)) return "укажите свои номера AdMob, сейчас стоят тестовые";
             if (string.IsNullOrEmpty(ProjectSetup.Value("PRIVACY_POLICY_URL", s.privacyPolicyUrl))) return "укажите адрес политики конфиденциальности в " + ProjectSetup.SettingsPath;
             return null;
         }
@@ -99,6 +100,8 @@ namespace Match3.EditorTools
                 settings.applicationId = ProjectSetup.Value("GAME_APPLICATION_ID", settings.applicationId);
                 settings.admobAndroidApp = ProjectSetup.Value("ADMOB_ANDROID_APP", settings.admobAndroidApp);
                 settings.admobAndroidInterstitial = ProjectSetup.Value("ADMOB_ANDROID_INTERSTITIAL", settings.admobAndroidInterstitial);
+                settings.admobAndroidRewarded = ProjectSetup.Value("ADMOB_ANDROID_REWARDED", settings.admobAndroidRewarded);
+                settings.admobIosRewarded = ProjectSetup.Value("ADMOB_IOS_REWARDED", settings.admobIosRewarded);
                 settings.admobIosApp = ProjectSetup.Value("ADMOB_IOS_APP", settings.admobIosApp);
                 settings.admobIosInterstitial = ProjectSetup.Value("ADMOB_IOS_INTERSTITIAL", settings.admobIosInterstitial);
                 settings.privacyPolicyUrl = ProjectSetup.Value("PRIVACY_POLICY_URL", settings.privacyPolicyUrl);
