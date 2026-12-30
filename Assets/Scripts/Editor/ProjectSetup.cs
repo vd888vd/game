@@ -35,10 +35,16 @@ namespace Match3.EditorTools
             return s;
         }
 
-        /// <summary>Значение из переменной окружения, если она задана, иначе из файла настроек.</summary>
+        /// <summary>
+        /// Значение из переменной окружения или из файла build.env в корне проекта (строки ИМЯ=значение; файл пишет GitHub Actions,
+        /// в репозиторий он не попадает). Если нигде не задано, берётся значение из файла настроек.
+        /// </summary>
         public static string Value(string variable, string fromFile)
         {
             string v = Environment.GetEnvironmentVariable(variable);
+            if (string.IsNullOrWhiteSpace(v) && File.Exists("build.env"))
+                foreach (var line in File.ReadAllLines("build.env"))
+                    if (line.StartsWith(variable + "=", StringComparison.Ordinal)) v = line.Substring(variable.Length + 1);
             return string.IsNullOrWhiteSpace(v) ? fromFile : v.Trim();
         }
 

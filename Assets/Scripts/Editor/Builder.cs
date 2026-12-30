@@ -11,7 +11,8 @@ namespace Match3.EditorTools
     /// <summary>
     /// Сборка из меню «Три в ряд» и из командной строки:
     ///   Unity -batchmode -quit -projectPath . -buildTarget Android -executeMethod Match3.EditorTools.Builder.AndroidApk
-    /// Ключ подписи Android берётся из переменных ANDROID_KEYSTORE_FILE, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
+    /// Ключ подписи Android берётся из переменных окружения (или из файла build.env) ANDROID_KEYSTORE_FILE, ANDROID_KEYSTORE_PASSWORD,
+    /// ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
     /// Без них сборка подписывается отладочным ключом: на телефон ставится, в магазин не принимается.
     /// </summary>
     public static class Builder
@@ -19,24 +20,41 @@ namespace Match3.EditorTools
         private const string TestAdMob = "3940256099942544";
 
         [MenuItem("Три в ряд/Собрать/APK для проверки на телефоне")]
-        public static void AndroidApk() { Android(false, true); }
+        public static void AndroidApk() { Android(true, false, true); }
 
         [MenuItem("Три в ряд/Собрать/APK для выпуска")]
-        public static void AndroidReleaseApk() { Android(false, false); }
+        public static void AndroidReleaseApk() { Android(true, false, false); }
 
         [MenuItem("Три в ряд/Собрать/AAB для Google Play")]
-        public static void AndroidAab() { Android(true, false); }
+        public static void AndroidAab() { Android(false, true, false); }
+
+        /// <summary>APK и AAB за один запуск Unity: так собирает GitHub Actions.</summary>
+        public static void AndroidBoth() { Android(true, true, false); }
 
         [MenuItem("Три в ряд/Собрать/Проект Xcode для iPhone")]
-        public static void Ios() { Build(BuildTarget.iOS, Output("build/ios"), BuildOptions.None); }
-
-        private static void Android(bool bundle, bool test)
+        public static void Ios()
         {
-            bool signed = Sign();
-            if (signed && !test) CheckRelease();
-            EditorUserBuildSettings.buildAppBundle = bundle;
-            string name = bundle ? "game.aab" : test ? "game-test.apk" : "game.apk";
-            Build(BuildTarget.Android, Output("build/android/" + name), test ? BuildOptions.Development : BuildOptions.None);
+            var problem = Problem(false);
+            if (problem != null) Debug.LogWarning("Для App Store ещё рано: " + problem);
+            Build(BuildTarget.iOS, Output("build/iOS/iOS"), BuildOptions.None);
+        }
+
+        private static void Android(bool apk, bool bundle, bool test)
+        {
+            string problem = Sign() && !test ? Problem(true) : null;
+            if (problem != null) throw new BuildFailedException(problem); // подписанная сборка не должна уйти в магазин с заглушками
+            var options = test ? BuildOptions.Development : BuildOptions.None;
+            string path = Output("build/Android/" + (test ? "game-test.apk" : "game.apk"));
+            if (apk)
+            {
+                EditorUserBuildSettings.buildAppBundle = false;
+                Build(BuildTarget.Android, Path.ChangeExtension(path, ".apk"), options);
+            }
+            if (bundle)
+            {
+                EditorUserBuildSettings.buildAppBundle = true;
+                Build(BuildTarget.Android, Path.ChangeExtension(path, ".aab"), options);
+            }
         }
 
         private static bool Sign()
@@ -51,13 +69,16 @@ namespace Match3.EditorTools
             return true;
         }
 
-        /// <summary>Подписанная сборка не должна уйти в магазин с заглушками.</summary>
-        private static void CheckRelease()
+        /// <summary>Что в настройках осталось временным, или null, если всё заполнено.</summary>
+        private static string Problem(bool android)
         {
             var s = ProjectSetup.Settings();
-            if (ProjectSetup.Value("GAME_APPLICATION_ID", s.applicationId).StartsWith("com.example")) throw new BuildFailedException("Укажите постоянный applicationId в " + ProjectSetup.SettingsPath);
-            if (ProjectSetup.Value("ADMOB_ANDROID_APP", s.admobAndroidApp).Contains(TestAdMob) || ProjectSetup.Value("ADMOB_ANDROID_INTERSTITIAL", s.admobAndroidInterstitial).Contains(TestAdMob)) throw new BuildFailedException("Укажите свои номера AdMob: сейчас стоят тестовые");
-            if (string.IsNullOrEmpty(ProjectSetup.Value("PRIVACY_POLICY_URL", s.privacyPolicyUrl))) throw new BuildFailedException("Укажите адрес политики конфиденциальности");
+            string app = android ? ProjectSetup.Value("ADMOB_ANDROID_APP", s.admobAndroidApp) : ProjectSetup.Value("ADMOB_IOS_APP", s.admobIosApp);
+            string unit = android ? ProjectSetup.Value("ADMOB_ANDROID_INTERSTITIAL", s.admobAndroidInterstitial) : ProjectSetup.Value("ADMOB_IOS_INTERSTITIAL", s.admobIosInterstitial);
+            if (ProjectSetup.Value("GAME_APPLICATION_ID", s.applicationId).StartsWith("com.example")) return "укажите постоянный applicationId в " + ProjectSetup.SettingsPath;
+            if (app.Contains(TestAdMob) || unit.Contains(TestAdMob)) return "укажите свои номера AdMob, сейчас стоят тестовые";
+            if (string.IsNullOrEmpty(ProjectSetup.Value("PRIVACY_POLICY_URL", s.privacyPolicyUrl))) return "укажите адрес политики конфиденциальности в " + ProjectSetup.SettingsPath;
+            return null;
         }
 
         /// <summary>Путь из параметра -customBuildPath (его передаёт GitHub Actions) или свой.</summary>

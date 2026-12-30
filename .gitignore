@@ -27,6 +27,7 @@
 *.mobileprovision
 *.ulf
 .env
+build.env
 
 # Проверки и скрипты
 tests/**/bin/

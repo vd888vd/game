@@ -1,0 +1,138 @@
+# Unity делает проект Xcode, затем Xcode собирает из него игру на компьютере Mac от GitHub. Подписи нет:
+# её ставит программист в своём Xcode, когда у владельца будет аккаунт Apple. Шаги: docs/release.md.
+name: Сборка iPhone
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unity-license
+  cancel-in-progress: false
+
+jobs:
+  unity:
+    name: Проект Xcode из Unity
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+    steps:
+      - name: Есть ли лицензия Unity
+        run: |
+          if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ] || [ -z "$UNITY_LICENSE$UNITY_SERIAL" ]; then
+            echo "::error title=Нет лицензии Unity::Добавьте секреты UNITY_LICENSE, UNITY_EMAIL и UNITY_PASSWORD. Шаги: docs/unity-license.md"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+
+      - name: Освободить место для образа Unity
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/cache@v6
+        with:
+          path: Library
+          key: library-ios-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: library-ios-
+
+      - name: Значения для сборки
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ADMOB_IOS_APP: ${{ secrets.ADMOB_IOS_APP }}
+          ADMOB_IOS_INTERSTITIAL: ${{ secrets.ADMOB_IOS_INTERSTITIAL }}
+        run: |
+          umask 077
+          touch build.env
+          for name in APPLE_TEAM_ID ADMOB_IOS_APP ADMOB_IOS_INTERSTITIAL; do
+            if [ -n "${!name}" ]; then printf '%s=%s\n' "$name" "${!name}" >> build.env; fi
+          done
+
+      - name: Собрать в Unity
+        uses: game-ci/unity-builder@v5.0.1
+        with:
+          targetPlatform: iOS
+          containerRegistryImageVersion: 4
+          buildMethod: Match3.EditorTools.Builder.Ios
+          buildName: iOS
+          versioning: None
+          allowDirtyBuild: true
+
+      # архив tar сохраняет права на запуск, без которых Xcode не соберёт проект
+      - name: Упаковать проект Xcode
+        run: |
+          sudo rm -f build.env
+          project=$(find build/iOS -maxdepth 3 -name 'Unity-iPhone.xcodeproj' -print -quit)
+          test -n "$project"
+          sudo chown -R "$USER" build
+          dir=$(dirname "$project")
+          find "$dir" -name '*.sh' -exec chmod +x {} +
+          if [ -d "$dir/Il2CppOutputProject" ]; then chmod -R u+x "$dir/Il2CppOutputProject"; fi
+          find "$dir" -maxdepth 2 -name 'usymtool*' -exec chmod +x {} +
+          tar -czf xcode-project.tar.gz -C "$(dirname "$dir")" --transform "s,^$(basename "$dir"),xcode-project," "$(basename "$dir")"
+          ls -lh xcode-project.tar.gz
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: xcode-project
+          path: xcode-project.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+
+  xcode:
+    name: Сборка в Xcode
+    needs: unity
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: xcode-project
+
+      - name: Распаковать проект
+        run: |
+          tar -xzf xcode-project.tar.gz
+          xcodebuild -version
+          ls xcode-project
+
+      # рекламный плагин подключает библиотеки сам через Swift Package Manager; Podfile бывает только при старом способе
+      - name: Библиотеки CocoaPods, если они нужны
+        working-directory: xcode-project
+        run: if [ -f Podfile ]; then pod install --repo-update; fi
+
+      - name: Собрать игру для iPhone без подписи
+        working-directory: xcode-project
+        run: |
+          set -o pipefail
+          if [ -d Unity-iPhone.xcworkspace ]; then what=(-workspace Unity-iPhone.xcworkspace); else what=(-project Unity-iPhone.xcodeproj); fi
+          xcodebuild "${what[@]}" -scheme Unity-iPhone -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/../game.xcarchive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            archive | tee ../xcodebuild.log | grep -E "error:|warning: .*deprecated|ARCHIVE|BUILD" || true
+          grep -q "ARCHIVE SUCCEEDED" ../xcodebuild.log
+
+      - name: Что получилось
+        run: |
+          app=$(find game.xcarchive/Products/Applications -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$app"
+          tar -czf game-ios-unsigned.tar.gz game.xcarchive
+          { echo "Xcode собрал игру без ошибок ($(du -sh "$app" | cut -f1 | tr -d ' '))."; echo; echo "Файлы внизу этой страницы, в разделе Artifacts:"; echo "- **xcode-project**: проект, который программист открывает в Xcode, подписывает и отправляет в App Store;"; echo "- **game-ios-unsigned**: собранная игра без подписи, на телефон её поставить нельзя."; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: game-ios-unsigned
+          path: game-ios-unsigned.tar.gz
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
+          retention-days: 7

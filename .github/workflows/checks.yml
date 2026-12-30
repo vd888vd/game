@@ -1,0 +1,33 @@
+# Проверки, которым не нужны ни редактор Unity, ни лицензия. Запускаются сами после каждой загрузки кода.
+name: Проверки
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: Правила, экраны, ссылки
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Правила игры и 30 уровней
+        run: dotnet test tests/Match3.Core.Tests
+      - name: Все экраны в замене движка
+        run: dotnet run --project tests/Preview -- . preview
+      - name: Ссылки между сценой, ресурсами и файлами .meta
+        run: python3 tools/make-unity-assets.py --check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screens
+          path: preview
+          retention-days: 7
