@@ -9,7 +9,13 @@ using UnityEngine.UI;
 namespace Match3.Game
 {
     /// <summary>Размер рабочей колонки в единицах интерфейса и отступы под вырез и системную полосу.</summary>
-    public struct Frame { public float Width, Height, Top, Bottom; }
+    public struct Frame
+    {
+        public float Width, Height, Top, Bottom;
+        /// <summary>Ширина всего экрана: на планшете больше, чем колонка игры.</summary>
+        public float Full;
+        public bool Sides => Full > Width + 1;
+    }
 
     /// <summary>
     /// Точка входа: висит на единственном объекте сцены Main, строит экраны и решает, что за чем следует.
@@ -51,7 +57,7 @@ namespace Match3.Game
             Progress = new Progress(Load());
             gameObject.AddComponent<Tweens>();
             sound = Sound.Create(gameObject, assets);
-            sound.Apply(Progress.Data.sound, Progress.Data.music);
+            Apply();
             BuildCanvas();
             ads = AdServices.Create(new AdUnits(settings.admobAndroidInterstitial, settings.admobAndroidRewarded), new AdUnits(settings.admobIosInterstitial, settings.admobIosRewarded));
         }
@@ -81,7 +87,6 @@ namespace Match3.Game
 
             Ui.Fill(Ui.Solid(canvas, "sky", Ui.Sky).rectTransform);
             column = Ui.Node("column", canvas);
-            column.gameObject.AddComponent<RectMask2D>();
             home = HomeScreen.Create(this, Layer("home"));
             game = GameScreen.Create(this, Layer("game"));
             game.gameObject.SetActive(false);
@@ -95,14 +100,14 @@ namespace Match3.Game
 
         private RectTransform Layer(string id) => Ui.Fill(Ui.Node(id, column));
 
-        /// <summary>На планшете игра занимает колонку посередине, на телефоне весь экран.</summary>
+        /// <summary>На планшете игра занимает колонку посередине, а фон продолжается до краёв; на телефоне колонка и есть экран.</summary>
         private void Measure()
         {
             var size = canvas.rect.size;
             lastSize = size; lastSafe = Screen.safeArea;
-            float unit = size.y / Mathf.Max(1, Screen.height), width = Mathf.Min(size.x, size.y * .6f);
+            float unit = size.y / Mathf.Max(1, Screen.height), width = Mathf.Min(size.x, Mathf.Max(size.y * .6f, size.x / 1.5f)); // 1.5: отражения фона по бокам не доходят до домика
             Ui.Place(column, (size.x - width) / 2, 0, width, size.y);
-            Frame = new Frame { Width = width, Height = size.y, Top = Mathf.Max(0, (Screen.height - lastSafe.yMax) * unit), Bottom = Mathf.Max(0, lastSafe.yMin * unit) };
+            Frame = new Frame { Width = width, Full = size.x, Height = size.y, Top = Mathf.Max(0, (Screen.height - lastSafe.yMax) * unit), Bottom = Mathf.Max(0, lastSafe.yMin * unit) };
         }
 
         /// <summary>Как preserveAspectRatio="slice": рисунок 390 × 844 закрывает экран целиком.</summary>
@@ -173,22 +178,22 @@ namespace Match3.Game
             var level = Levels.Get(Progress.Data.level);
             var gifts = Progress.Gifts();
             var packed = new HashSet<Special>();
-            Popup.Show((Level.IsHard(level.Number) ? "Сложный уровень " : "Уровень ") + level.Number, s =>
+            Popup.Show(Words.T(Level.IsHard(level.Number) ? "level_hard" : "level", level.Number), s =>
             {
                 packed.Clear();
                 s.Icons(GoalIcons(level.Goals, false));
-                if (level.Tip != null) s.Text(level.Tip);
+                if (level.Tip != null) s.Text(LevelTip(level));
                 if (gifts.Count > 0)
                 {
-                    s.Caption("Подарок за серию побед");
+                    s.Caption(Words.T("streak_gift"));
                     s.Icons(gifts.ConvertAll(g => (BoardView.PieceArt(0, g), "")).ToArray());
                 }
-                s.Caption("Взять с собой");
+                s.Caption(Words.T("take_along"));
                 var choice = new (string, int)[Packable.Length];
                 for (int i = 0; i < choice.Length; i++) choice[i] = (BoardView.PieceArt(0, Packable[i]), Progress.Count(Packable[i]));
                 s.Choice(choice, i => { if (packed.Add(Packable[i])) return true; packed.Remove(Packable[i]); return false; });
             },
-            new SheetButton("Играть", () =>
+            new SheetButton(Words.T("play"), () =>
             {
                 foreach (var p in packed) { Progress.Add(p, -1); gifts.Add(p); }
                 Save();
@@ -197,7 +202,7 @@ namespace Match3.Game
                 Fx.Clear();
                 game.Open(gifts);
             }),
-            new SheetButton("В сад", null, true, false, true));
+            new SheetButton(Words.T("to_garden"), null, true, false, true));
         }
 
         public void Won(int movesLeft)
@@ -205,14 +210,14 @@ namespace Match3.Game
             var r = Progress.Win(movesLeft);
             Save();
             Action<Action> next = then => { if (r.Bonus) bonus.Open(r.Game, true, then); else then(); };
-            Popup.Show($"Уровень {r.Level} пройден!", s =>
+            Popup.Show(Words.T("level_won", r.Level), s =>
             {
                 s.Hog(HogMood.Joy);
                 s.Icons(("star", "+" + r.Stars), ("coin", "+" + r.Coins));
-                s.Text(r.Bonus ? "Впереди бонусная игра с призами." : r.Streak > 1 ? "Серия побед: " + r.Streak + ". Подарки ждут на старте." : "На старте следующего уровня вас ждёт подарок.");
+                s.Text(r.Bonus ? Words.T("bonus_ahead") : r.Streak > 1 ? Words.T("streak", r.Streak) : Words.T("gift_next"));
             },
-            new SheetButton(r.Bonus ? "К бонусной игре" : "Дальше", () => next(Intro)),
-            new SheetButton("В сад", () => next(GoHome), true, false, true));
+            new SheetButton(Words.T(r.Bonus ? "to_bonus" : "next"), () => next(Intro)),
+            new SheetButton(Words.T("to_garden"), () => next(GoHome), true, false, true));
         }
 
         /// <summary>
@@ -223,15 +228,15 @@ namespace Match3.Game
         {
             bool ready = offerVideo && ads.RewardReady;
             var buttons = new List<SheetButton>();
-            if (ready || offerVideo && waiting) buttons.Add(new SheetButton($"+{Progress.ExtraMoves} ходов за ролик", () => WatchForMoves(goals, more), false, !ready));
-            buttons.Add(new SheetButton($"+{Progress.ExtraMoves} ходов за {Progress.ExtraMovesPrice} монет", () => { videoLoaded = null; Progress.Spend(Progress.ExtraMovesPrice); Save(); more(false); }, false, Progress.Data.coins < Progress.ExtraMovesPrice));
-            buttons.Add(new SheetButton("Сдаться", GiveUp, true));
-            Popup.Show("Ходы закончились", s =>
+            if (ready || offerVideo && waiting) buttons.Add(new SheetButton(Words.T("moves_for_video", Progress.ExtraMoves), () => WatchForMoves(goals, more), false, !ready));
+            buttons.Add(new SheetButton(Words.T("moves_for_coins", Progress.ExtraMoves, Words.N("coins", Progress.ExtraMovesPrice)), () => { videoLoaded = null; Progress.Spend(Progress.ExtraMovesPrice); Save(); more(false); }, false, Progress.Data.coins < Progress.ExtraMovesPrice));
+            buttons.Add(new SheetButton(Words.T("give_up"), GiveUp, true));
+            Popup.Show(Words.T("lost"), s =>
             {
                 s.Hog(HogMood.Sad);
-                s.Text("Осталось собрать:");
+                s.Text(Words.T("still_needed"));
                 s.Icons(GoalIcons(goals, true));
-                s.Text("У вас монет: " + Progress.Data.coins);
+                s.Text(Words.T("your_coins", Progress.Data.coins));
             }, buttons.ToArray());
             videoLoaded = waiting && !ready ? () => AskExtraMoves(goals, true, more, true) : (Action)null;
         }
@@ -261,7 +266,7 @@ namespace Match3.Game
             Save();
             if (!due || !ads.Ready) { Intro(); return; }
             // пауза без кнопок, чтобы никто не нажал на рекламу случайно
-            Popup.Show("Попытка окончена", s => { s.Hog(HogMood.Sad); s.Text("Сейчас будет реклама."); });
+            Popup.Show(Words.T("attempt_over"), s => { s.Hog(HogMood.Sad); s.Text(Words.T("ad_next")); });
             Tweens.Later(this, 1500, () =>
             {
                 Sound.Mute(true);
@@ -273,22 +278,21 @@ namespace Match3.Game
 
         public void AskQuit()
         {
-            Popup.Show("Выйти из уровня?", s => s.Text("Серия побед прервётся."),
-                new SheetButton("Играть дальше", null, false, false, true),
-                new SheetButton("Выйти", () => { Progress.BreakStreak(); Save(); ShowHome(); }, true));
+            Popup.Show(Words.T("quit_title"), s => s.Text(Words.T("quit_text")),
+                new SheetButton(Words.T("keep_playing"), null, false, false, true),
+                new SheetButton(Words.T("leave"), () => { Progress.BreakStreak(); Save(); ShowHome(); }, true));
         }
 
         public void AskBuy(Booster kind, Action bought)
         {
-            string name = kind == Booster.Hammer ? "молоток" : kind == Booster.Wind ? "вихрь" : "мешалка";
             string art = kind == Booster.Hammer ? "hammer" : kind == Booster.Wind ? "wind" : "shuffle";
-            Popup.Show("Купить: " + name, s =>
+            Popup.Show(Words.T("buy_" + art), s =>
             {
                 s.Icons((art, ""));
-                s.Text($"Цена {Progress.Price(kind)}, у вас монет: {Progress.Data.coins}");
+                s.Text(Words.T("price", Progress.Price(kind), Progress.Data.coins));
             },
-            new SheetButton("Купить", () => { Progress.Buy(kind); Save(); bought(); }),
-            new SheetButton("Не сейчас", null, true, false, true));
+            new SheetButton(Words.T("buy"), () => { Progress.Buy(kind); Save(); bought(); }),
+            new SheetButton(Words.T("not_now"), null, true, false, true));
         }
 
         /* ---------- сад ---------- */
@@ -298,8 +302,8 @@ namespace Match3.Game
             if (Progress.Built(task)) return;
             if (!Progress.Build(task))
             {
-                Popup.Show(task.Title, s => { s.Icons(("star", $"{Progress.Data.stars} из {task.Stars}")); s.Text("Пройдите уровень, чтобы получить звёзды."); },
-                    new SheetButton("Играть", Intro), new SheetButton("Позже", null, true, false, true));
+                Popup.Show(task.Title, s => { s.Icons(("star", Words.T("stars_of", Progress.Data.stars, task.Stars))); s.Text(Words.T("stars_needed")); },
+                    new SheetButton(Words.T("play"), Intro), new SheetButton(Words.T("later"), null, true, false, true));
                 return;
             }
             Save();
@@ -310,7 +314,7 @@ namespace Match3.Game
                 var at = Fx.At(home.Item(task.Id));
                 Fx.Ring(at, 130, Ui.Glow);
                 Fx.Burst(at, Ui.Glow, 36, 300);
-                Fx.Text(new Vector2(0, Frame.Height * .14f), all ? "Сад восстановлен!" : "Как красиво!", 34, Color.white);
+                Fx.Text(new Vector2(0, Frame.Height * .14f), Words.T(all ? "built_all" : "built"), 34, Color.white);
                 Sound.Play("win");
                 if (all) Fx.Confetti();
             });
@@ -319,27 +323,27 @@ namespace Match3.Game
         public void TaskList()
         {
             var left = Progress.TasksLeft();
-            Popup.Show("Сад", s =>
+            Popup.Show(Words.T("garden"), s =>
             {
-                s.Text(left.Count > 0 ? $"Готово {Progress.Garden.Length - left.Count} из {Progress.Garden.Length}. Звёзды дают за уровни." : "Сад полностью восстановлен. Спасибо!");
+                s.Text(left.Count > 0 ? Words.T("garden_progress", Progress.Garden.Length - left.Count, Progress.Garden.Length) : Words.T("garden_done"));
                 for (int i = 0; i < left.Count && i < 5; i++)
                 {
                     var t = left[i];
                     s.Task(t.Title, t.Stars, t.Stars <= Progress.Data.stars, () => { Popup.Close(); Build(t); });
                 }
-            }, new SheetButton("Закрыть", null, true, false, true));
+            }, new SheetButton(Words.T("close"), null, true, false, true));
         }
 
         public void BonusMenu()
         {
             bool ready = Progress.DailyReady(DateTime.Now);
-            Popup.Show("Бонусные игры", s => s.Text((ready ? "Сегодня одно вращение колеса бесплатно и с призом." : "Приз дня уже получен. Возвращайтесь завтра.") + " Призовая игра ждёт и после каждого второго уровня."),
-                new SheetButton("Колесо дня", () => { Progress.TakeDaily(DateTime.Now); Save(); bonus.Open(BonusGame.Wheel, true, GoHome); }, false, !ready),
+            Popup.Show(Words.T("bonus_games"), s => s.Text(Words.T(ready ? "daily_ready" : "daily_taken")),
+                new SheetButton(Words.T("daily_wheel"), () => { Progress.TakeDaily(DateTime.Now); Save(); bonus.Open(BonusGame.Wheel, true, GoHome); }, false, !ready),
                 Training(BonusGame.Chests), Training(BonusGame.Rain), Training(BonusGame.Pairs),
-                new SheetButton("Закрыть", null, true, false, true));
+                new SheetButton(Words.T("close"), null, true, false, true));
         }
 
-        private SheetButton Training(BonusGame g) => new SheetButton("Тренировка: " + BonusScreen.Title(g), () => bonus.Open(g, false, GoHome), true);
+        private SheetButton Training(BonusGame g) => new SheetButton(Words.T("practice", BonusScreen.Title(g)), () => bonus.Open(g, false, GoHome), true);
 
         /* ---------- меню ---------- */
 
@@ -348,30 +352,39 @@ namespace Match3.Game
             var data = Progress.Data;
             var buttons = new List<SheetButton>
             {
-                new SheetButton(data.sound ? "Выключить звук" : "Включить звук", () => { data.sound = !data.sound; Options(); Sound.Play("star"); Menu(); }, true),
-                new SheetButton(data.music ? "Выключить музыку" : "Включить музыку", () => { data.music = !data.music; Options(); Menu(); }, true)
+                new SheetButton(Words.T(data.sound ? "sound_off" : "sound_on"), () => { data.sound = !data.sound; Options(); Sound.Play("star"); Menu(); }, true),
+                new SheetButton(Words.T(data.music ? "music_off" : "music_on"), () => { data.music = !data.music; Options(); Menu(); }, true),
+                new SheetButton(Words.T("other_language"), () => { data.russian = !data.russian; Options(); ShowHome(); Menu(); }, true)
             };
-            if (ads.PrivacyOptionsRequired) buttons.Add(new SheetButton("Настройки рекламы", ads.ShowPrivacyOptions, true));
-            if (!string.IsNullOrEmpty(settings.privacyPolicyUrl)) buttons.Add(new SheetButton("Политика конфиденциальности", () => Application.OpenURL(settings.privacyPolicyUrl), true));
-            buttons.Add(new SheetButton("Начать игру с нуля", AskReset, true));
-            buttons.Add(new SheetButton("Закрыть", null, false, false, true));
-            Popup.Show("Как играть", s =>
+            if (ads.PrivacyOptionsRequired) buttons.Add(new SheetButton(Words.T("ad_settings"), ads.ShowPrivacyOptions, true));
+            if (!string.IsNullOrEmpty(settings.privacyPolicyUrl)) buttons.Add(new SheetButton(Words.T("privacy"), () => Application.OpenURL(settings.privacyPolicyUrl), true));
+            buttons.Add(new SheetButton(Words.T("reset"), AskReset, true));
+            buttons.Add(new SheetButton(Words.T("close"), null, false, false, true));
+            Popup.Show(Words.T("how_to_play"), s =>
             {
-                s.Item("sh", "Ракета: 4 в ряд. Сносит ряд или столбец.");
-                s.Item("sp", "Стрекоза: квадрат 2×2. Летит к цели.");
-                s.Item("sb", "Бомба: уголок или крест из 5.");
-                s.Item("sr", "Радужный шар: 5 в ряд. Убирает цвет.");
-                s.Text("Спецфишку можно взорвать касанием или обменом. Прогресс хранится на этом устройстве.");
+                s.Item("sh", Words.T("rule.rocket"));
+                s.Item("sp", Words.T("rule.dragonfly"));
+                s.Item("sb", Words.T("rule.bomb"));
+                s.Item("sr", Words.T("rule.rainbow"));
+                s.Text(Words.T("rule.note"));
             }, buttons.ToArray());
         }
 
-        private void Options() { sound.Apply(Progress.Data.sound, Progress.Data.music); Save(); }
+        private void Options() { Apply(); Save(); }
+        private void Apply()
+        {
+            sound.Apply(Progress.Data.sound, Progress.Data.music);
+            Words.Language = Progress.Data.russian ? Language.Russian : Language.English;
+        }
+
+        /// <summary>Подсказка уровня: в levels.json стоит ключ из Words, но сгодится и готовый текст.</summary>
+        public static string LevelTip(Level level) => Words.Has(level.Tip) ? Words.T(level.Tip) : level.Tip;
 
         private void AskReset()
         {
-            Popup.Show("Начать с нуля?", s => s.Text("Уровни, сад, монеты и усилители сбросятся."),
-                new SheetButton("Оставить как есть", null, false, false, true),
-                new SheetButton("Сбросить всё", () => { Progress.Reset(); Options(); ShowHome(); }, true));
+            Popup.Show(Words.T("reset_title"), s => s.Text(Words.T("reset_text")),
+                new SheetButton(Words.T("reset_no"), null, false, false, true),
+                new SheetButton(Words.T("reset_yes"), () => { Progress.Reset(); Options(); ShowHome(); }, true));
         }
     }
 }

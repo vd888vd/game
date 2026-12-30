@@ -12,8 +12,8 @@ namespace Match3.Game
         [Header("Приложение")]
         [Tooltip("Постоянный идентификатор в обоих магазинах. После первого выпуска его нельзя изменить.")]
         public string applicationId = "com.example.triviryad";
-        public string productName = "Три в ряд";
-        public string companyName = "Три в ряд";
+        public string productName = "Tisha's Garden";
+        public string companyName = "Tisha's Garden";
         public string version = "1.0.0";
         [Tooltip("Растёт на единицу с каждой загрузкой в магазин")]
         public int buildNumber = 1;

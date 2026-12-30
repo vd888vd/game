@@ -47,7 +47,7 @@ namespace Match3.Game
             Layout();
             view.Appear();
             Tweens.Later(root, 650, () => { if (gifts.Count > 0) Sound.Play("star"); busy = false; ArmHint(); });
-            Tip(match.Level.Tip ?? (Level.IsHard(number) ? "Сложный уровень: награда больше" : ""));
+            Tip(match.Level.Tip != null ? App.LevelTip(match.Level) : Level.IsHard(number) ? Words.T("hard_tip") : "");
         }
 
         public void Close()
@@ -67,6 +67,7 @@ namespace Match3.Game
             var f = app.Frame;
             back = Ui.Node("back", root, 0, 0, f.Width, f.Height);
             var scene = App.Cover(f);
+            if (f.Sides) Ui.Mirror(back, "game_bg", scene.x, scene.y, scene.width, scene.height);
             Ui.Picture(back, "game_bg", scene.x, scene.y, scene.width, scene.height);
 
             float y = f.Top + 12;
@@ -75,12 +76,13 @@ namespace Match3.Game
             var panel = Ui.Panel(header, "goals", 72, 4, f.Width - 184, 78);
             BuildGoals(panel, f.Width - 184);
             movesBox = Ui.Panel(header, "moves", f.Width - 94, 4, 78, 78);
-            Ui.Label(movesBox, "Ходы", 13, app.Assets.bold, Color.white, 0, 9, 78, 17);
+            Ui.Label(movesBox, Words.T("moves"), 13, app.Assets.bold, Color.white, 0, 9, 78, 17);
             moves = Ui.Outline(Ui.Label(movesBox, "", 34, app.Assets.black, Color.white, 0, 27, 78, 34), Ui.Hex(0x7a1408), 2.4f);
 
             float shelf = f.Height - f.Bottom - 106;
             tools = Ui.Node("tools", root, 0, shelf, f.Width, 106 + f.Bottom);
-            Ui.Panel(tools, "shelf", (f.Width - 810) / 2, 0, 810, 200);
+            float plank = Mathf.Max(810, f.Full);
+            Ui.Panel(tools, "shelf", (f.Width - plank) / 2, 0, plank, 200);
             for (int i = 0; i < 3; i++) BuildTool(i, f.Width / 2 - 37 + (i - 1) * 94);
 
             float top = y + 86 + 14, bottom = shelf - 10 - 4;
@@ -286,7 +288,7 @@ namespace Match3.Game
         {
             aim = kind;
             ShowTools();
-            Tip(kind == Booster.Hammer ? "Коснитесь клетки, чтобы ударить" : kind == Booster.Wind ? "Коснитесь ряда, чтобы его сдуть" : "", kind != null);
+            Tip(kind == Booster.Hammer ? Words.T("aim_hammer") : kind == Booster.Wind ? Words.T("aim_wind") : "", kind != null);
         }
 
         private void OnTool(Booster kind)
@@ -295,7 +297,7 @@ namespace Match3.Game
             if (aim == kind) { SetAim(null); return; }
             if (app.Progress.Count(kind) <= 0)
             {
-                if (app.Progress.Data.coins < Progress.Price(kind)) { Tip($"Нужно {Progress.Price(kind)} монет, у вас {app.Progress.Data.coins}"); return; }
+                if (app.Progress.Data.coins < Progress.Price(kind)) { Tip(Words.T("coins_needed", Words.N("coins", Progress.Price(kind)), app.Progress.Data.coins)); return; }
                 app.AskBuy(kind, ShowTools);
                 return;
             }
@@ -314,11 +316,11 @@ namespace Match3.Game
         {
             int left = match.Moves;
             yield return Tweens.Wait(350);
-            Fx.Text(view.PointAt(3.6f, 3.5f), "Уровень пройден!", 34, Color.white);
+            Fx.Text(view.PointAt(3.6f, 3.5f), Words.T("won"), 34, Color.white);
             Sound.Play("win");
             Fx.Confetti();
             yield return Tweens.Wait(900);
-            Tip("Коснитесь поля, чтобы пропустить", true);
+            Tip(Words.T("tap_to_skip"), true);
             view.Pressed = _ => Tweens.Speed = .15f;
             yield return view.Play(match.Celebrate());
             moves.text = "0";
@@ -331,7 +333,7 @@ namespace Match3.Game
 
         private IEnumerator Lose()
         {
-            Fx.Text(view.PointAt(3.6f, 3.5f), "Ходы закончились", 32, Color.white);
+            Fx.Text(view.PointAt(3.6f, 3.5f), Words.T("lost"), 32, Color.white);
             yield return Tweens.Wait(1100);
             Sound.Play("lose");
             // ролик за ходы: один раз за попытку, дальше только монеты

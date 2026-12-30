@@ -321,12 +321,12 @@ namespace Match3.Game
             Tweens.Run(v.Root, 160, p => v.Root.anchoredPosition = Vector2.Lerp(a, b, p), Ease.Out);
         }
 
-        private static readonly string[] Praise = { "Хорошо!", "Отлично!", "Чудесно!", "Невероятно!" };
+        private static readonly string[] Praise = { "praise1", "praise2", "praise3", "praise4" };
 
         private void Combo(ComboStep s)
         {
             Sound.Match(s.Combo);
-            if (s.Combo > 1) Fx.Text(PointAt(3.2f, 3.5f), Praise[Mathf.Min(s.Combo - 2, 3)], 38, Color.white);
+            if (s.Combo > 1) Fx.Text(PointAt(3.2f, 3.5f), Words.T(Praise[Mathf.Min(s.Combo - 2, 3)]), 38, Color.white);
         }
 
         private IEnumerator Blast(BlastStep s, bool thenFall)
@@ -505,13 +505,13 @@ namespace Match3.Game
             Tweens.Run(rt, 350, p => { Scale(rt, p); rt.localRotation = Quaternion.Euler(0, 0, 60 * (1 - Mathf.Clamp01(p))); }, Ease.Back);
             Sound.Play("bad");
             Collected?.Invoke(s.Goal, s.GoalLeft, PointAt(s.Cell));
-            Notice?.Invoke("Колючки разрослись!");
+            Notice?.Invoke(Words.T("brambles_grow"));
             yield return Tweens.Wait(300);
         }
 
         private IEnumerator Shuffle(ShuffleStep s)
         {
-            if (s.NoMoves) { Notice?.Invoke("Ходов нет, перемешиваю"); yield return Tweens.Wait(400); }
+            if (s.NoMoves) { Notice?.Invoke(Words.T("no_moves")); yield return Tweens.Wait(400); }
             foreach (var t in s.Tiles)
             {
                 var v = tiles[t.TileId];

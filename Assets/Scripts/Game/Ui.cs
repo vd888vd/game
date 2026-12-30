@@ -63,6 +63,17 @@ namespace Match3.Game
             return image;
         }
 
+        /// <summary>Фон колонки продолжается в обе стороны своим отражением: на стыке рисунок сходится сам.</summary>
+        public static void Mirror(Transform parent, string art, float x, float y, float w, float h)
+        {
+            foreach (int side in new[] { -1, 1 })
+            {
+                var rt = Picture(parent, art, x + side * w, y, w, h).rectTransform;
+                Pivot(rt, .5f, .5f);
+                rt.localScale = new Vector3(-1, 1, 1);
+            }
+        }
+
         public static void SetPicture(Image image, string art)
         {
             var a = Assets.Find(art);

@@ -118,8 +118,7 @@ namespace Match3.EditorTools
             void Set(string field, string value) { var p = so.FindProperty(field); if (p != null) p.stringValue = value; }
             Set("adMobAndroidAppId", Value("ADMOB_ANDROID_APP", s.admobAndroidApp));
             Set("adMobIOSAppId", Value("ADMOB_IOS_APP", s.admobIosApp));
-            Set("userLanguage", "ru");
-            Set("userTrackingUsageDescription", "Разрешение помогает показывать рекламу, которая вам ближе. Без него реклама останется, но случайная.");
+            Set("userTrackingUsageDescription", "This helps us show ads that are more relevant to you. If you decline, you will still see ads, but they may be less relevant.");
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

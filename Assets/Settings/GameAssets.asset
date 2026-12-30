@@ -691,6 +691,12 @@ MonoBehaviour:
     pad: {x: 0, y: 0, z: 0, w: 0}
     at: {x: 10, y: 90}
     sliced: 0
+  - name: title_en
+    sprite: {fileID: 21300000, guid: e28b62a72df603de08b75dbfe52ffbfa, type: 3}
+    size: {x: 367, y: 138}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 10, y: 78}
+    sliced: 0
   - name: pin
     sprite: {fileID: 21300000, guid: 2b17f1c3498b1a81f371f0e99794e3f5, type: 3}
     size: {x: 86, y: 95}

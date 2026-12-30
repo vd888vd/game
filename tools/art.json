@@ -1962,6 +1962,25 @@
   "x": 10,
   "y": 90
  },
+ "title_en": {
+  "file": "Garden/title_en.png",
+  "w": 367,
+  "h": 138,
+  "pad": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "x": 10,
+  "y": 78
+ },
  "pin": {
   "file": "Garden/pin.png",
   "w": 86,

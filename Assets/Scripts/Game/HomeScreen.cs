@@ -43,13 +43,15 @@ namespace Match3.Game
             float zoom = cover.width / 390, top = cover.y * 1.6f;
             scene = Ui.Node("scene", root, cover.x + (cover.width - 390) / 2, top + (cover.height - 844) / 2, 390, 844);
             scene.localScale = new Vector3(zoom, zoom, 1);
+            if (f.Sides) Ui.Mirror(scene, "garden", 0, 0, 390, 844);
             Ui.Picture(scene, "garden", 0, 0, 390, 844);
             // порядок как на рисунке: дальнее раньше ближнего
             foreach (string id in new[] { "ball", "path", "garl", "green", "gaz", "fount", "bench", "tree", "lamp", "bed" }) AddItem(id, fresh);
             for (int i = 0; i < 3; i++) AddCloud(i);
             for (int i = 0; i < 3; i++) AddSmoke(i / 3f);
-            var title = app.Assets.Find("title");
-            Ui.Picture(scene, "title", title.at.x, Mathf.Max(title.at.y, (f.Top + 62 - top) / zoom), title.size.x, title.size.y); // под звёздами и монетами
+            string logo = Words.Language == Language.Russian ? "title" : "title_en";
+            var title = app.Assets.Find(logo);
+            Ui.Picture(scene, logo, title.at.x, Mathf.Max(title.at.y, (f.Top + 62 - top) / zoom - (logo == "title" ? 30 : 8)), title.size.x, title.size.y); // под звёздами и монетами
             AddPins();
             hog = Hog.Create(scene, HogMood.Hello, 172, 590, 116, true);
             hog.GetChild(0).gameObject.AddComponent<PressButton>().Clicked = Talk;
@@ -62,11 +64,11 @@ namespace Match3.Game
             Ui.Button(root, "round_menu", f.Width - 58, y - 5, 46, 46, app.Menu);
 
             float bottom = f.Height - f.Bottom - 22 - 84;
-            SideButton("p4", "Сад", 14, bottom, app.Progress.CanBuildNow(), app.TaskList);
+            SideButton("p4", Words.T("garden"), 14, bottom, app.Progress.CanBuildNow(), app.TaskList);
             var play = Ui.Button(root, "btn_play", 104, bottom, f.Width - 208, 84, app.Intro);
-            Ui.Outline(Ui.Label(play.Content, "Играть", 28, app.Assets.black, Color.white, 0, 11, f.Width - 208, 34), Ui.GreenDark, 2.4f, 1.6f);
-            Ui.Outline(Ui.Label(play.Content, "Уровень " + data.level, 15.5f, app.Assets.bold, Color.white, 0, 46, f.Width - 208, 20), Ui.GreenDark, 1.6f, 1);
-            SideButton("chest", "Бонусы", f.Width - 92, bottom, app.Progress.DailyReady(System.DateTime.Now) ? 1 : 0, app.BonusMenu);
+            Ui.Outline(Ui.Label(play.Content, Words.T("play"), 28, app.Assets.black, Color.white, 0, 11, f.Width - 208, 34), Ui.GreenDark, 2.4f, 1.6f);
+            Ui.Outline(Ui.Label(play.Content, Words.T("level", data.level), 15.5f, app.Assets.bold, Color.white, 0, 46, f.Width - 208, 20), Ui.GreenDark, 1.6f, 1);
+            SideButton("chest", Words.T("bonuses"), f.Width - 92, bottom, app.Progress.DailyReady(System.DateTime.Now) ? 1 : 0, app.BonusMenu);
             Tweens.Later(scene, 700, () => { if (app.AtHome) Talk(); });
         }
 
@@ -201,16 +203,16 @@ namespace Match3.Game
         private string[] Phrases()
         {
             var left = app.Progress.TasksLeft();
-            if (left.Count == 0) return new[] { "Посмотрите, какая красота! Спасибо вам.", "Осталось только гулять и играть." };
-            if (left[0].Stars <= app.Progress.Data.stars) return new[] { "Звёзд хватает! Нажмите на значок со звездой.", "Пора " + char.ToLower(left[0].Title[0]) + left[0].Title.Substring(1) + "!" };
-            if (app.Progress.Data.level == 1) return new[] { "Привет! Я Тиша. Поможете мне с садом?", "Пройдите уровень и получите звезду." };
-            return new[] { "Ещё немного звёзд, и построим новое!", "Квадрат из четырёх фишек даёт стрекозу.", "Две спецфишки рядом? Поменяйте их местами!", "После каждого второго уровня ждёт бонусная игра." };
+            if (left.Count == 0) return new[] { "say.done1", "say.done2" };
+            if (left[0].Stars <= app.Progress.Data.stars) return new[] { "say.enough", "say.time." + left[0].Id };
+            if (app.Progress.Data.level == 1) return new[] { "say.hello1", "say.hello2" };
+            return new[] { "say.tip1", "say.tip2", "say.tip3", "say.tip4" };
         }
 
         private void Talk()
         {
             var list = Phrases();
-            string text = list[phrase++ % list.Length];
+            string text = Words.T(list[phrase++ % list.Length]);
             bubbleTimer?.Stop();
             if (bubble != null) Destroy(bubble.gameObject);
             bubble = Ui.Panel(scene, "say", 91, 500, 240, 60);

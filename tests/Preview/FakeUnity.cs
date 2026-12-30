@@ -288,6 +288,7 @@ namespace UnityEngine.UI
             list.Add(line);
             return list;
         }
+        public float Widest() => Lines().Max(Measure);
         public float preferredHeight => Lines().Count * font.Line * fontSize;
     }
     public class VertexHelper { public void GetUIVertexStream(List<UIVertex> l) { } public void Clear() { } public void AddUIVertexTriangleStream(List<UIVertex> l) { } }

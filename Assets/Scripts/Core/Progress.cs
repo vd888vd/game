@@ -12,10 +12,11 @@ namespace Match3.Core
 
     public sealed class GardenTask
     {
-        public readonly string Id, Title;
+        public readonly string Id;
         /// <summary>Цена в звёздах.</summary>
         public readonly int Stars;
-        public GardenTask(string id, string title, int stars) { Id = id; Title = title; Stars = stars; }
+        public GardenTask(string id, int stars) { Id = id; Stars = stars; }
+        public string Title => Words.T("task." + Id);
     }
 
     /// <summary>Сохранение: записывается целиком через JsonUtility.</summary>
@@ -29,6 +30,8 @@ namespace Match3.Core
         public int streak;
         public bool sound = true;
         public bool music = true;
+        /// <summary>Игрок выбрал русский. Без выбора игра на английском.</summary>
+        public bool russian;
         /// <summary>День, когда колесо дня уже крутили: ГГГГ-ММ-ДД.</summary>
         public string daily = "";
         /// <summary>Призовая игра, которую начислили, но ещё не доиграли: номер из BonusGame плюс один, 0 значит ничего.</summary>
@@ -48,11 +51,11 @@ namespace Match3.Core
 
         public static readonly GardenTask[] Garden =
         {
-            new GardenTask("path", "Проложить дорожку", 1), new GardenTask("bed", "Посадить клумбы", 1),
-            new GardenTask("bench", "Поставить скамейку", 1), new GardenTask("tree", "Вырастить яблоню", 2),
-            new GardenTask("fount", "Запустить фонтан", 2), new GardenTask("lamp", "Зажечь фонари", 2),
-            new GardenTask("green", "Построить оранжерею", 3), new GardenTask("gaz", "Возвести беседку", 3),
-            new GardenTask("garl", "Развесить гирлянды", 2), new GardenTask("ball", "Поднять воздушный шар", 3)
+            new GardenTask("path", 1), new GardenTask("bed", 1),
+            new GardenTask("bench", 1), new GardenTask("tree", 2),
+            new GardenTask("fount", 2), new GardenTask("lamp", 2),
+            new GardenTask("green", 3), new GardenTask("gaz", 3),
+            new GardenTask("garl", 2), new GardenTask("ball", 3)
         };
 
         private static readonly Special[] StreakGifts = { Special.RocketRow, Special.Bomb, Special.Rainbow };
@@ -69,7 +72,8 @@ namespace Match3.Core
             if (Data.built == null) Data.built = new List<string>();
         }
 
-        public void Reset() { Data = new SaveData(); }
+        /// <summary>Начать с нуля. Язык и звук остаются: это настройки, а не успехи.</summary>
+        public void Reset() { Data = new SaveData { russian = Data.russian, sound = Data.sound, music = Data.music }; }
 
         /* ---------- уровни ---------- */
 

@@ -235,7 +235,7 @@ def game_assets():
 
 def game_settings():
     o = HEAD + '--- !u!114 &11400000\nMonoBehaviour:\n' + MONO + f'  m_GameObject: {{fileID: 0}}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {script("GameSettings")}\n  m_Name: GameSettings\n  m_EditorClassIdentifier: \n'
-    name = text('Три в ряд')
+    name = text("Tisha's Garden")
     return o + f'''  applicationId: com.example.triviryad
   productName: {name}
   companyName: {name}

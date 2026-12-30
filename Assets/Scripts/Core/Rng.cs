@@ -19,7 +19,10 @@ namespace Match3.Core
 
         public uint State => state;
 
-        public static Rng FromClock() => new Rng(unchecked((uint)DateTime.UtcNow.Ticks ^ (uint)Guid.NewGuid().GetHashCode()));
+        /// <summary>Для проверок: с этого числа партии раздаются одинаково при каждом запуске. В игре пусто.</summary>
+        public static uint? Fixed;
+
+        public static Rng FromClock() => Fixed != null ? new Rng((Fixed++).Value) : new Rng(unchecked((uint)DateTime.UtcNow.Ticks ^ (uint)Guid.NewGuid().GetHashCode()));
 
         public double Next()
         {

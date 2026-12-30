@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: GameSettings
   m_EditorClassIdentifier: 
   applicationId: com.example.triviryad
-  productName: "\u0422\u0440\u0438 \u0432 \u0440\u044F\u0434"
-  companyName: "\u0422\u0440\u0438 \u0432 \u0440\u044F\u0434"
+  productName: Tisha's Garden
+  companyName: Tisha's Garden
   version: 1.0.0
   buildNumber: 1
   admobAndroidApp: ca-app-pub-3940256099942544~3347511713

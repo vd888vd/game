@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
+using Match3.Core;
 using Match3.Game;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,12 +15,19 @@ using UnityEngine.UI;
 /// <summary>Игрок: загружает ресурсы, нажимает на экран, сохраняет кадры.</summary>
 public sealed class Player
 {
+    /// <summary>На каком языке идут все экраны.</summary>
+    public static bool Russian;
+    /// <summary>Надписи, которым не хватило места.</summary>
+    public static readonly List<string> Tight = new List<string>();
     public readonly App App;
     private readonly string root, output;
     private static string N(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);
 
     public Player(string root, string output, int width, int height, int top, int bottom, string save = null)
     {
+        // язык хранится в сохранении игрока, как в самой игре
+        var data = save == null ? new SaveData() : JsonUtility.FromJson<SaveData>(save);
+        data.russian = Russian; save = JsonUtility.ToJson(data);
         this.root = root; this.output = output;
         Screen.width = width; Screen.height = height; Screen.safeArea = new Rect(0, bottom, width, height - top - bottom);
         PlayerPrefs.Data.Clear();
@@ -109,11 +117,14 @@ public sealed class Player
     }
 
     public Text Find(string text) => Drawn(World.Canvas).Select(x => x.g).OfType<Text>().LastOrDefault(t => t.text == text);
-    public bool Sees(string text) => Find(text) is object;
+    /// <summary>text: ключ из Words или готовая надпись.</summary>
+    public bool Sees(string text) => Find(Say(text)) is object;
+    private static string Say(string text) => Words.Has(text) ? Words.T(text) : text;
 
     /// <summary>Нажимает на то, где написано text; падает, если такой надписи нет или её загородили.</summary>
     public void Press(string text)
     {
+        text = Say(text);
         var t = Find(text) ?? throw new Exception($"На экране нет надписи «{text}». Есть: " + string.Join(" | ", Texts()));
         Vector2 at = t.rectTransform.TransformPoint(t.rectTransform.rect.center);
         var b = Handler<PressButton>(Under(at));
@@ -132,6 +143,11 @@ public sealed class Player
         string fonts = string.Concat(new[] { ("Medium", 500), ("Bold", 700), ("ExtraBold", 800), ("Black", 900) }.Select(f => $"@font-face{{font-family:R{f.Item2};src:url('file://{Path.GetFullPath(Path.Combine(root, "Assets/Fonts/Rubik-" + f.Item1 + ".ttf"))}')}}"));
         s.Append($"<!doctype html><meta charset=utf-8><style>{fonts}*{{box-sizing:border-box}}body{{margin:0;width:{Screen.width}px;height:{Screen.height}px;overflow:hidden;position:relative}}div{{position:absolute;transform-origin:0 0}}</style>");
         Draw(World.Canvas, s, true);
+        foreach (var t in Drawn(World.Canvas).Select(x => x.g).OfType<Text>())
+        {
+            var size = t.rectTransform.rect;
+            if (t.Widest() > size.width + 2 || t.Lines().Count > 1 && t.preferredHeight > size.height + 2) Tight.Add($"«{t.text}» ({name}): {N(t.Widest())} × {N(t.preferredHeight)} в {N(size.width)} × {N(size.height)}");
+        }
         Directory.CreateDirectory(output);
         File.WriteAllText(Path.Combine(output, name + ".html"), s.ToString());
     }

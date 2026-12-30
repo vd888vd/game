@@ -41,7 +41,9 @@ internal sealed class FakeAds : MonoBehaviour, IAdService
 /// <summary>Реклама при проигрыше: ролик за ходы один раз за попытку, полноэкранная только после «Сдаться» и редко.</summary>
 internal static class AdChecks
 {
-    private const string Video = "+5 ходов за ролик", Coins = "+5 ходов за 100 монет", GiveUp = "Сдаться";
+    private static string Video => Words.T("moves_for_video", 5);
+    private static string Coins => Words.T("moves_for_coins", 5, Words.N("coins", 100));
+    private const string GiveUp = "give_up";
 
     public static void Run(string root, string output, Action<bool, string> check)
     {
@@ -53,7 +55,7 @@ internal static class AdChecks
             p.App.GetType().GetField("ads", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(p.App, ads);
             ads.Full.Online = ads.Video.Online = online;
             ads.Begin(); ads.Deliver();
-            p.Wait(.3f); p.Press("Играть"); p.Wait(.4f);
+            p.Wait(.3f); p.Press("play"); p.Wait(.4f);
             return (p, ads);
         }
         Match Current(Player p) => Player.Get<Match>(Player.Get<GameScreen>(p.App, "game"), "match");
@@ -67,10 +69,10 @@ internal static class AdChecks
             var move = m.BestMove().Value;
             var view = Player.Get<BoardView>(Player.Get<GameScreen>(p.App, "game"), "view");
             p.Touch(Fx.Layer.TransformPoint(view.PointAt(move.A)), Fx.Layer.TransformPoint(view.PointAt(move.B)));
-            check(p.WaitFor(() => p.Sees("Ходы закончились") && p.App.Popup.IsOpen, 30), "нет окна «Ходы закончились»");
+            check(p.WaitFor(() => p.Sees("lost") && p.App.Popup.IsOpen, 30), "нет окна «Ходы закончились»");
             p.Wait(.5f);
         }
-        void Lose(Player p) { p.Press("Играть"); p.Wait(1); LastMove(p); }
+        void Lose(Player p) { p.Press("play"); p.Wait(1); LastMove(p); }
 
         // досмотрел: ходы пришли, монеты целы, второй раз за попытку ролика нет
         var (a, ads1) = Open(24);
@@ -89,7 +91,7 @@ internal static class AdChecks
         a.Press(Coins); a.WaitFor(() => !Busy(a), 5);
         check(Current(a).Moves == 5 && a.App.Progress.Data.coins == 160, "после ролика не купить ходы за монеты");
         LastMove(a); a.Press(GiveUp); a.Wait(.5f);
-        check(ads1.Full.Shown == 0 && a.Sees("Уровень 24"), "после первой сдачи показана реклама или нет окна уровня");
+        check(ads1.Full.Shown == 0 && a.Sees(Words.T("level", 24)), "после первой сдачи показана реклама или нет окна уровня");
         Lose(a); check(a.Sees(Video), "в новой попытке ролик не предложен");
 
         // закрыл раньше: ходов нет, окно на месте, кнопка серая до загрузки нового ролика и снова работает
@@ -108,14 +110,14 @@ internal static class AdChecks
         Lose(c); c.Press(Video); c.Wait(5); check(!c.App.Popup.IsOpen, "окно вернулось слишком рано");
         c.Wait(2); check(c.App.Popup.IsOpen && c.Sees(GiveUp), "игра застряла на ролике, который не открылся");
         c.Press(GiveUp); c.Wait(.5f); ads3.Deliver(); c.Wait(.5f);
-        check(c.Sees("Уровень 5") && !c.Sees("Ходы закончились"), "окно проигрыша вернулось после сдачи");
+        check(c.Sees(Words.T("level_hard", 5)) && !c.Sees("lost"), "окно проигрыша вернулось после сдачи");
 
         // без интернета: кнопки с роликом нет, всё остальное работает
         var (e, ads4) = Open(24, false);
         for (int i = 0; i < 4; i++)
         {
             Lose(e); check(!e.Sees(Video) && e.Sees(Coins), "без интернета предложен ролик");
-            e.Press(GiveUp); e.Wait(.5f); check(e.Sees("Уровень 24"), "без интернета сдача не сработала");
+            e.Press(GiveUp); e.Wait(.5f); check(e.Sees(Words.T("level", 24)), "без интернета сдача не сработала");
         }
         check(ads4.Full.Shown == 0 && ads4.Video.Shown == 0, "без интернета показана реклама");
 
@@ -129,14 +131,14 @@ internal static class AdChecks
                 Lose(f); int before = ads5.Full.Shown;
                 check(before == shown.Count(x => x == '1'), "полноэкранная реклама вне очереди");
                 f.Press(GiveUp); f.Wait(.4f);
-                if (f.Sees("Попытка окончена"))
+                if (f.Sees("attempt_over"))
                 {
                     if (level == 24) f.Shot("lost-pause");
-                    f.Back(); check(f.Sees("Попытка окончена") && ads5.Full.Shown == before, "паузу перед рекламой можно закрыть");
+                    f.Back(); check(f.Sees("attempt_over") && ads5.Full.Shown == before, "паузу перед рекламой можно закрыть");
                     f.Wait(1.5f); ads5.Full.Open(); f.Wait(.3f); ads5.Full.End(false); f.Wait(.5f); ads5.Deliver();
                 }
                 shown += ads5.Full.Shown > before ? '1' : '0';
-                check(f.Sees("Уровень " + level) || f.Sees("Сложный уровень " + level), "после сдачи нет окна уровня");
+                check(f.Sees(Words.T("level", level)) || f.Sees(Words.T("level_hard", level)), "после сдачи нет окна уровня");
                 check(f.App.Progress.Data.streak == 0, "серия не прервалась");
             }
             check(shown == expected, $"уровень {level}: полноэкранная реклама показана как {shown}, а нужно {expected}");

@@ -29,20 +29,20 @@ namespace Match3.Game
             return s;
         }
 
-        public static string Title(BonusGame g) => g == BonusGame.Wheel ? "Колесо удачи" : g == BonusGame.Chests ? "Сундуки" : g == BonusGame.Rain ? "Фруктопад" : "Найди пару";
+        public static string Title(BonusGame g) => Words.T(g == BonusGame.Wheel ? "game.wheel" : g == BonusGame.Chests ? "game.chests" : g == BonusGame.Rain ? "game.rain" : "game.pairs");
 
         private static (string art, string text) Info(Prize p)
         {
             switch (p)
             {
-                case Prize.Hammer: return ("hammer", "молоток");
-                case Prize.Wind: return ("wind", "вихрь");
-                case Prize.Shuffle: return ("shuffle", "мешалка");
-                case Prize.Rocket: return ("sh", "ракета");
-                case Prize.Bomb: return ("sb", "бомба");
-                case Prize.Rainbow: return ("sr", "радужный шар");
-                case Prize.Coins: return ("coin", "50 монет");
-                default: return ("chest", "200 монет");
+                case Prize.Hammer: return ("hammer", Words.T("prize.hammer"));
+                case Prize.Wind: return ("wind", Words.T("prize.wind"));
+                case Prize.Shuffle: return ("shuffle", Words.T("prize.shuffle"));
+                case Prize.Rocket: return ("sh", Words.T("prize.rocket"));
+                case Prize.Bomb: return ("sb", Words.T("prize.bomb"));
+                case Prize.Rainbow: return ("sr", Words.T("prize.rainbow"));
+                case Prize.Coins: return ("coin", Words.N("coins", 50));
+                default: return ("chest", Words.N("coins", 200));
             }
         }
 
@@ -58,7 +58,7 @@ namespace Match3.Game
             var f = app.Frame;
             width = Mathf.Min(f.Width - 28, 432);
             Ui.Fill(Ui.Solid(root, "back", Ui.Hex(0xe8432e), true).rectTransform, -2000, -2000, -2000, -2000);
-            float s = Mathf.Max(f.Width / 520, f.Height / 740);
+            float s = Mathf.Max(f.Full / 520, f.Height / 740);
             Ui.Picture(root, "bonus_bg", (f.Width - 520 * s) / 2, (f.Height - 740 * s) / 2, 520 * s, 740 * s);
 
             float stageHeight = game == BonusGame.Wheel ? 330 : game == BonusGame.Chests ? 340 : game == BonusGame.Rain ? 440 : 386;
@@ -67,7 +67,7 @@ namespace Match3.Game
             words = Ui.Node("words", root, 0, y + 56, f.Width, 40);
             stage = Ui.Node("stage", root, (f.Width - width) / 2, y + 110, width, stageHeight);
             end = Ui.Node("end", root, 0, y + 124 + stageHeight, f.Width, 190);
-            if (!real) EndButton("Закрыть", 0, true, Close);
+            if (!real) EndButton(Words.T("close"), 0, true, Close);
             StartCoroutine(Run(game, real));
         }
 
@@ -120,19 +120,19 @@ namespace Match3.Game
             {
                 app.Progress.Settle(won);
                 app.Save();
-                EndButton(won.Count > 0 ? "Забрать" : "Дальше", 118, false, Close);
+                EndButton(won.Count > 0 ? Words.T("claim") : Words.T("next"), 118, false, Close);
                 yield break;
             }
-            Say("Это тренировка, призы не начисляются.");
-            Ui.TextButton(end, "Сыграть ещё", false, true, app.Frame.Width / 2 - 166, 118, 160, () => { var then = finished; Open(game, false, then); });
-            Ui.TextButton(end, "Закрыть", true, true, app.Frame.Width / 2 + 6, 118, 160, Close);
+            Say(Words.T("practice_note"));
+            Ui.TextButton(end, Words.T("play_again"), false, true, app.Frame.Width / 2 - 166, 118, 160, () => { var then = finished; Open(game, false, then); });
+            Ui.TextButton(end, Words.T("close"), true, true, app.Frame.Width / 2 + 6, 118, 160, Close);
         }
 
         private void ShowPrizes()
         {
             float w = Mathf.Max(150, won.Count * 96 + 24), f = app.Frame.Width;
             var box = Ui.Panel(end, "prize", (f - w) / 2, 0, w, 104);
-            if (won.Count == 0) { Ui.Label(box, "В этот раз без приза", 15, app.Assets.bold, Ui.Ink, 10, 0, w - 20, 104); return; }
+            if (won.Count == 0) { Ui.Label(box, Words.T("no_prize"), 15, app.Assets.bold, Ui.Ink, 10, 0, w - 20, 104); return; }
             for (int i = 0; i < won.Count; i++)
             {
                 var (art, text) = Info(won[i]);
@@ -157,7 +157,7 @@ namespace Match3.Game
 
         private IEnumerator Wheel()
         {
-            Say("Приз будет в любом случае.");
+            Say(Words.T("wheel_note"));
             var disc = Ui.Panel(stage, "disc", (width - 300) / 2, 20, 300, 300);
             for (int i = 0; i < 8; i++)
             {
@@ -169,7 +169,7 @@ namespace Match3.Game
             Ui.Picture(stage, "pointer", width / 2 - 15, 4, 30, 28);
             bool go = false;
             // кнопка живёт в нижнем блоке; в тренировке она встаёт под «Закрыть»
-            var spin = Ui.TextButton(end, "Крутить", false, true, (app.Frame.Width - 240) / 2, back == null ? 0 : 68, 240, () => go = true);
+            var spin = Ui.TextButton(end, Words.T("spin"), false, true, (app.Frame.Width - 240) / 2, back == null ? 0 : 68, 240, () => go = true);
             while (!go) yield return null;
             spin.gameObject.SetActive(false);
             back = null;
@@ -213,7 +213,7 @@ namespace Match3.Game
             foreach (var p in Progress.CommonPrizes) loot.Add(p);
             loot.Add(null); loot.Add(null);
             Mix(loot);
-            Say("Откройте 3 сундука из 9.");
+            Say(Words.T("chests_note"));
             var got = new List<Prize>();
             int left = 3;
             var cards = new PressButton[9];
@@ -222,7 +222,7 @@ namespace Match3.Game
             {
                 opened[i] = true;
                 Turn(cards[i], loot[i] == null ? null : Info(loot[i].Value).art, true);
-                if (loot[i] == null) Ui.Label(cards[i].Content, "пусто", 15, app.Assets.bold, Ui.Mute, 0, 0, 106, 106);
+                if (loot[i] == null) Ui.Label(cards[i].Content, Words.T("empty"), 15, app.Assets.bold, Ui.Mute, 0, 0, 106, 106);
             }
             for (int i = 0; i < 9; i++)
             {
@@ -233,7 +233,7 @@ namespace Match3.Game
                     left--;
                     Reveal(n);
                     if (loot[n] != null) { got.Add(loot[n].Value); Sound.Play("star"); Fx.Burst(Fx.At(cards[n].Content), Ui.Hex(0xffcf5c), 20, 260); } else Sound.Play("bad");
-                    Say(left > 0 ? "Осталось попыток: " + left : "Вот что было в остальных.");
+                    Say(left > 0 ? Words.T("tries_left", left) : Words.T("chests_rest"));
                 });
                 Turn(cards[i], "chest", false);
             }
@@ -278,7 +278,7 @@ namespace Match3.Game
             while (left > 0 && found < 6)
             {
                 int now = Mathf.CeilToInt(left);
-                if (now != shown) { shown = now; Say($"Найдите 6 пар. Найдено: {found} · {now} с"); }
+                if (now != shown) { shown = now; Say(Words.T("pairs_note", found, now)); }
                 yield return null;
                 left -= Time.deltaTime;
                 if (hide <= 0) continue;
@@ -288,7 +288,7 @@ namespace Match3.Game
             }
             left = 0;
             yield return Tweens.Wait(400);
-            Say($"Найдено пар: {found}. Призы дают за 3, 5 и 6.");
+            Say(Words.T("pairs_end", found));
             won = Some(found == 6 ? 3 : found == 5 ? 2 : found >= 3 ? 1 : 0);
         }
 
@@ -335,7 +335,7 @@ namespace Match3.Game
                 float dt = Mathf.Min(.05f, Time.deltaTime);
                 left -= dt; next -= dt;
                 int now = Mathf.CeilToInt(left);
-                if (now != shown) { shown = now; Say($"Ловите фрукты, не бомбы! Поймано: {got} · {Mathf.Max(0, now)} с"); }
+                if (now != shown) { shown = now; Say(Words.T("rain_note", got, Mathf.Max(0, now))); }
                 if (next <= 0)
                 {
                     next = .28f + left * .015f;
@@ -356,7 +356,7 @@ namespace Match3.Game
             }
             foreach (var t in things) Destroy(t.View.gameObject);
             things.Clear();
-            Say($"Поймано: {got}. Призы дают за 8, 15 и 22.");
+            Say(Words.T("rain_end", got));
             won = Some(got >= 22 ? 3 : got >= 15 ? 2 : got >= 8 ? 1 : 0);
         }
     }
