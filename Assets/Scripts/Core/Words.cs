@@ -108,7 +108,7 @@ namespace Match3.Core
             { "tip.hold_brambles", "Cut at least one bramble each move and the rest won't grow.", "Пока за ход срезана хотя бы одна колючка, остальные не растут." },
             { "tip.holes", "Pieces fall through holes in the board. Look below them.", "Фишки пролетают сквозь дырки в поле. Ищите ходы под ними." },
             { "tip.save_specials", "Save special pieces: a rainbow ball takes a whole color.", "Копите спецфишки: радужный шар собирает целый цвет сразу." },
-            { "tip.top_ice", "No new pieces come from under the ice. Melt the top ice first.", "Под льдом нет новых фишек. Растопите верхний лёд первым." },
+            { "tip.top_ice", "Nothing falls below the ice until you break it. Start at the top.", "Под лёд ничего не упадёт, пока он цел. Начните с верхнего." },
             { "tip.order", "Not sure where to start? Brambles first, then pots.", "Не знаете, с чего начать? Сначала колючки, потом горшки." },
             { "tip.pictures", "These boards are pictures. Dragonflies find far squares.", "Здесь карты-картинки. Стрекоза сама найдёт дальние клетки." },
             { "tip.two_specials", "Combine two special pieces: the fastest way to clear the board.", "Соединяйте две спецфишки: так быстрее всего расчистить поле." },

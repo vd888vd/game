@@ -111,7 +111,7 @@ public static class Program
         Losing(root, output);
     }
 
-    /// <summary>Кадры, из которых tools/make-store-shots.mjs собирает картинки для магазинов.</summary>
+    /// <summary>Кадры, из которых собирают картинки для магазинов.</summary>
     private static void Store(string root, string output, string name, int w, int h, int top, int bottom)
     {
         Player Open(Action<SaveData> change) { var x = new Player(root, output, w, h, top, bottom, Save(d => { d.coins = 1240; d.stars = 3; change(d); })); x.Wait(1); return x; }
