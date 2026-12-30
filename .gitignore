@@ -1,0 +1,33 @@
+# Ключи и секреты: никогда не попадают в репозиторий
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+*.cer
+keystore.properties
+secrets.properties
+google-services.json
+GoogleService-Info.plist
+.env
+
+# Android
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.cxx/
+
+# iOS
+DerivedData/
+xcuserdata/
+*.xcodeproj/
+Pods/
+
+# Прочее
+node_modules/
+.DS_Store
+*.log
