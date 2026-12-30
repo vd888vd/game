@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
-      - name: Правила игры и 30 уровней
+      - name: Правила игры и 160 уровней
         run: dotnet test tests/Match3.Core.Tests
       - name: Все экраны в замене движка
         run: dotnet run --project tests/Preview -- . preview

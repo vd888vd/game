@@ -61,7 +61,7 @@ public class RulesTests
     [Fact]
     public void StepsRebuildTheBoard()
     {
-        for (int n = 1; n <= 40; n++) Play(n, (uint)(n * 31), true);
+        for (int n = 1; n <= Catalog.Count; n++) Play(n, (uint)(n * 31), true);
     }
 
     private static Match Play(int level, uint seed, bool follow = false)

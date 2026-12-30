@@ -143,13 +143,19 @@ public sealed class Player
         string fonts = string.Concat(new[] { ("Medium", 500), ("Bold", 700), ("ExtraBold", 800), ("Black", 900) }.Select(f => $"@font-face{{font-family:R{f.Item2};src:url('file://{Path.GetFullPath(Path.Combine(root, "Assets/Fonts/Rubik-" + f.Item1 + ".ttf"))}')}}"));
         s.Append($"<!doctype html><meta charset=utf-8><style>{fonts}*{{box-sizing:border-box}}body{{margin:0;width:{Screen.width}px;height:{Screen.height}px;overflow:hidden;position:relative}}div{{position:absolute;transform-origin:0 0}}</style>");
         Draw(World.Canvas, s, true);
+        Directory.CreateDirectory(output);
+        File.WriteAllText(Path.Combine(output, name + ".html"), s.ToString());
+        Fits(name);
+    }
+
+    /// <summary>Записывает в Tight надписи, которым не хватило места.</summary>
+    public void Fits(string name)
+    {
         foreach (var t in Drawn(World.Canvas).Select(x => x.g).OfType<Text>())
         {
             var size = t.rectTransform.rect;
             if (t.Widest() > size.width + 2 || t.Lines().Count > 1 && t.preferredHeight > size.height + 2) Tight.Add($"«{t.text}» ({name}): {N(t.Widest())} × {N(t.preferredHeight)} в {N(size.width)} × {N(size.height)}");
         }
-        Directory.CreateDirectory(output);
-        File.WriteAllText(Path.Combine(output, name + ".html"), s.ToString());
     }
 
     private static string Css(Color c) => $"rgba({N(c.r * 255)},{N(c.g * 255)},{N(c.b * 255)},{N(c.a)})";

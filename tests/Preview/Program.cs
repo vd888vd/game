@@ -34,6 +34,7 @@ public static class Program
         Tour(new Player(root, output, 1170, 2532, 141, 102), "phone");
         Sizes(root, output);
         PlayMany(root, output);
+        Tips(root, output);
         Owed(root, output);
         Switch(root, output);
         AdChecks.Run(root, output, Check);
@@ -177,6 +178,27 @@ public static class Program
         p.Wait(.6f); Check(p.Sees("spin"), "обещанная игра не открылась при запуске");
         p.Press("spin"); Check(p.WaitFor(() => p.Sees("claim"), 12), "колесо не остановилось"); p.Press("claim");
         Check(p.App.AtHome && p.App.Progress.Owed == null, "после приза игра всё ещё должна приз");
+    }
+
+    /// <summary>Все уровни с подсказкой: окно и подсказка над полем помещаются на обоих языках.</summary>
+    private static void Tips(string root, string output)
+    {
+        var p = new Player(root, output, 1080, 1920, 60, 0);
+        p.Wait(.2f);
+        for (int n = 1; n <= p.App.Levels.Count; n++)
+        {
+            var level = p.App.Levels.Get(n);
+            if (level.Tip == null && n % 20 != 0) continue;
+            p.App.Progress.Data.level = n;
+            p.App.Intro(); p.Wait(.4f); p.Fits("окно уровня " + n);
+            p.Press("play"); p.Wait(1); p.Fits("уровень " + n);
+            if (level.Tip != null)
+            {
+                Check(p.Sees(App.LevelTip(level)), "нет подсказки на уровне " + n);
+                Check(p.Find(App.LevelTip(level))?.Lines().Count <= 2, "подсказка не помещается над полем на уровне " + n);
+            }
+            if (n % 40 == 0) p.Shot("level-" + n);
+        }
     }
 
     /// <summary>Язык меняется в меню сразу, запоминается и переживает «Начать с нуля».</summary>

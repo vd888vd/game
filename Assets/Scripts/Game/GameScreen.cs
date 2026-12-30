@@ -191,6 +191,7 @@ namespace Match3.Game
             float room = tip.sizeDelta.x, limit = room - 46 - 32;
             var pill = Ui.Panel(tip, "pill", 0, 0, room, 44);
             var label = Ui.Label(pill, text, 16, app.Assets.bold, Ui.Ink, 0, 0, limit, 44);
+            for (float size = 15.5f; size > 12 && Ui.Height(label) > 44; size -= .5f) label.fontSize = Mathf.RoundToInt(size * Ui.TextScale); // над полем место для двух строк
             float w = Mathf.Min(limit, Ui.Width(label) + 2), h = Mathf.Max(38, Ui.Height(label) + 12), x = (room - 46 - w - 32) / 2;
             Ui.Place(pill, x + 46, (44 - h) / 2, w + 32, h);
             Ui.PlaceLabel(label, 16, 0, w, h);

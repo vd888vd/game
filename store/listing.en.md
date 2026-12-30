@@ -40,7 +40,7 @@ Tisha the hedgehog's old garden is overgrown: the path is lost, the fountain is 
 Swap neighboring pieces, match three or more in a row and earn stars. Every star brings the garden back: a fountain, a gazebo, a greenhouse, an apple tree and even a hot air balloon.
 
 WHAT'S INSIDE
-• 30 levels with crates, moss, ice, flower pots and brambles that keep growing unless you cut them back
+• 160 levels with crates, moss, ice, flower pots and brambles that keep growing unless you cut them back
 • Rockets, bombs, dragonflies and rainbow balls. Swap two of them together for a bigger blast
 • A hammer, a gust of wind and a shuffle for when you're stuck
 • Four bonus games: Lucky Wheel, Treasure Chests, Fruit Rain and Find the Pairs
@@ -59,5 +59,5 @@ The game is free and has ads. You can watch a short video for 5 extra moves, and
 ## What's new (version 1.0.0)
 
 ```
-The first version: 30 levels, a garden to restore and four bonus games.
+The first version: 160 levels, a garden to restore and four bonus games.
 ```
