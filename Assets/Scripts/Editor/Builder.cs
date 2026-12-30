@@ -92,6 +92,7 @@ namespace Match3.EditorTools
 
         private static void Build(BuildTarget target, string path, BuildOptions options)
         {
+            if (EditorUserBuildSettings.activeBuildTarget != target) throw new BuildFailedException($"Сначала переключите платформу: File → Build Profiles → {target} → Switch Platform, затем соберите ещё раз");
             var settings = ProjectSetup.Settings();
             string saved = JsonUtility.ToJson(settings), savedAdMob = File.Exists(ProjectSetup.AdMobSettingsPath) ? File.ReadAllText(ProjectSetup.AdMobSettingsPath) : null;
             try
