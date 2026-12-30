@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.wav binary
+*.ttf binary
+*.gz binary
+*.unity linguist-generated merge=unityyamlmerge
+*.asset linguist-generated merge=unityyamlmerge
+*.meta linguist-generated

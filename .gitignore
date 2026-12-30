@@ -1,33 +1,36 @@
-# Ключи и секреты: никогда не попадают в репозиторий
+# Unity: всё, что редактор создаёт сам
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj.user
+/*.csproj
+/*.sln
+/*.slnx
+*.pidb
+*.booproj
+.vs/
+.vscode/
+.idea/
+
+# Ключи и секреты никогда не попадают в репозиторий
 *.jks
 *.keystore
 *.p12
 *.p8
-*.mobileprovision
 *.cer
-keystore.properties
-secrets.properties
-google-services.json
-GoogleService-Info.plist
+*.mobileprovision
+*.ulf
 .env
 
-# Android
-.gradle/
-build/
-local.properties
-.idea/
-*.iml
-.kotlin/
-captures/
-.cxx/
-
-# iOS
-DerivedData/
-xcuserdata/
-*.xcodeproj/
-Pods/
-
-# Прочее
-node_modules/
+# Проверки и скрипты
+tests/**/bin/
+tests/**/obj/
+/preview/
+node_modules
 .DS_Store
-*.log

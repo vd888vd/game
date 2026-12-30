@@ -1,0 +1,1034 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dd6ffcea6e16858ebee7c7af353d189, type: 3}
+  m_Name: GameAssets
+  m_EditorClassIdentifier: 
+  art:
+  - name: p0
+    sprite: {fileID: 21300000, guid: e335a0a4e4b1f407a43eea778132e8ad, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: p1
+    sprite: {fileID: 21300000, guid: c43d836ba3e8b95952d8fa569d49853e, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: p2
+    sprite: {fileID: 21300000, guid: 201dd868db6303b274d33eae479d7616, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: p3
+    sprite: {fileID: 21300000, guid: 037579a59b30a0261e92a9a5a834ce35, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: p4
+    sprite: {fileID: 21300000, guid: 063b4c4bfdb737fa5914bc21225fa4ef, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: p5
+    sprite: {fileID: 21300000, guid: 9f3b08918a52f754c715cecb14e56f1b, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: sh
+    sprite: {fileID: 21300000, guid: 6db0aa9f5053e5aad5115ce2f1960315, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: sv
+    sprite: {fileID: 21300000, guid: 0bf65e966de25cfc1c5527d10bb957bc, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: sb
+    sprite: {fileID: 21300000, guid: 00d5e2ff311a9fe9c9ee730af58512d9, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: sr
+    sprite: {fileID: 21300000, guid: 7d70681a04020821abb169b25c15428c, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: sp
+    sprite: {fileID: 21300000, guid: d7e94ce283f6280fdcccb5f0c0ec45f9, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: crate
+    sprite: {fileID: 21300000, guid: f3edc266df86556551a31f836df919cb, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: crate2
+    sprite: {fileID: 21300000, guid: f9eafa66de4a4b38548c70de1b815b00, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: ice
+    sprite: {fileID: 21300000, guid: 9e7893c3cf1987bb1e3863d37babdd06, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: moss
+    sprite: {fileID: 21300000, guid: 72c53cb279de013ff02d0410753a5db6, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: pot1
+    sprite: {fileID: 21300000, guid: c6bce5120d196c20932cd2d40767af24, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: pot2
+    sprite: {fileID: 21300000, guid: 91221ecce9ccd050fc652ac90641b76c, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: pot3
+    sprite: {fileID: 21300000, guid: fdd79c701e52aed92e64ce3ef94f688c, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: pot
+    sprite: {fileID: 21300000, guid: fe49b3e092ab342c06b11d02a2e30133, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: bramble
+    sprite: {fileID: 21300000, guid: f82218a71f7132f0ee83397564cf8c70, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: moss2
+    sprite: {fileID: 21300000, guid: e2f4ad498ad41f5c61977362d4a324f8, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: coin
+    sprite: {fileID: 21300000, guid: b36f74b8db5ac43715b52c8d03f25646, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: star
+    sprite: {fileID: 21300000, guid: 8ac94c85ca4cd377471155fe047f3969, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: hammer
+    sprite: {fileID: 21300000, guid: 5a6f423f8ca948d7266273b530ac8594, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: wind
+    sprite: {fileID: 21300000, guid: eb757045ebc45eed7e7522bcd07f0e20, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: shuffle
+    sprite: {fileID: 21300000, guid: 2ea8cbe4599122df94c305c892a90c3b, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: chest
+    sprite: {fileID: 21300000, guid: 5d35f47bd86a41b03f5e03ce7944570b, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: corner0
+    sprite: {fileID: 21300000, guid: 6932e64fb63f60216b1bac260c815a8d, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner1
+    sprite: {fileID: 21300000, guid: 467796dac064b08d9bd449e02fb13c72, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner2
+    sprite: {fileID: 21300000, guid: 32df4479d2b9e4cf853fc0cdd4268015, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner3
+    sprite: {fileID: 21300000, guid: 57a5a5ee9a81400672fa26666f044b91, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner4
+    sprite: {fileID: 21300000, guid: a11842dcfdcac93fc7866117f47cbccd, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner5
+    sprite: {fileID: 21300000, guid: 80b9e410deea6fdaf2ffbe291c493071, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner6
+    sprite: {fileID: 21300000, guid: 601e6a207bc09f03304872e2113cab00, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner7
+    sprite: {fileID: 21300000, guid: a2150181ca94fbff546b930380d55b06, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner8
+    sprite: {fileID: 21300000, guid: ca676ac93cf89d3d8ed25d71b7fa268a, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner9
+    sprite: {fileID: 21300000, guid: b118a707f1b25f5966ab03d38fd1e1b9, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner10
+    sprite: {fileID: 21300000, guid: ce526a5501fbffac7c6063dbf7daf996, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner11
+    sprite: {fileID: 21300000, guid: b28f5e7ea57e82a693c847ce371ff539, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner12
+    sprite: {fileID: 21300000, guid: 65df4ef1cb632353dbac494067d55e8d, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner13
+    sprite: {fileID: 21300000, guid: d7da8988b58fbc399d851e834a396117, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner14
+    sprite: {fileID: 21300000, guid: 53ade6b6ff8e5db525407c2f58055d5d, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: corner15
+    sprite: {fileID: 21300000, guid: 6e9e78189c3e4410ab8d9cdad2883bdd, type: 3}
+    size: {x: 56, y: 56}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: cell
+    sprite: {fileID: 21300000, guid: 30baf6b6375afb070957fdd97b2d9a1f, type: 3}
+    size: {x: 46, y: 46}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: cell_odd
+    sprite: {fileID: 21300000, guid: 63e7a39323d7b8dd9fc34babb6091b40, type: 3}
+    size: {x: 46, y: 46}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: tile_shadow
+    sprite: {fileID: 21300000, guid: ca7751e84036782325fe764f493e78e3, type: 3}
+    size: {x: 40, y: 12}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: glow
+    sprite: {fileID: 21300000, guid: d107bcc552758922fcdc0b3943bf1293, type: 3}
+    size: {x: 72, y: 72}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: dot
+    sprite: {fileID: 21300000, guid: 30068a7dc07f29ee60457dbdc46efe5a, type: 3}
+    size: {x: 24, y: 24}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: square
+    sprite: {fileID: 21300000, guid: ee8114200083276e25e30e22d423bccf, type: 3}
+    size: {x: 12, y: 8}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: ring
+    sprite: {fileID: 21300000, guid: a1ace20bef72afe0ef0506043b7442f1, type: 3}
+    size: {x: 120, y: 120}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: beam
+    sprite: {fileID: 21300000, guid: b59c1b08e15dcb9d778fab895b03cb78, type: 3}
+    size: {x: 40, y: 20}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: light
+    sprite: {fileID: 21300000, guid: 840bf6e9937de36f03fa03e8e326eedb, type: 3}
+    size: {x: 120, y: 120}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: btn
+    sprite: {fileID: 21300000, guid: b4b3c8793e47b3b8df82ecec27a98027, type: 3}
+    size: {x: 80, y: 56}
+    pad: {x: 14, y: 4, z: 14, w: 24}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: btn_alt
+    sprite: {fileID: 21300000, guid: 9cffd76ce6f6dd9eee9332c3fb2c4c67, type: 3}
+    size: {x: 80, y: 56}
+    pad: {x: 14, y: 4, z: 14, w: 24}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: btn_off
+    sprite: {fileID: 21300000, guid: 18a59f6825fd97b7e43934d7c6bfb0a3, type: 3}
+    size: {x: 80, y: 56}
+    pad: {x: 14, y: 4, z: 14, w: 24}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: btn_play
+    sprite: {fileID: 21300000, guid: 19e197d092c6b4ac6cd7d8c38a68ac8d, type: 3}
+    size: {x: 100, y: 84}
+    pad: {x: 14, y: 4, z: 14, w: 24}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: btn_small
+    sprite: {fileID: 21300000, guid: 07e9c40d9990f03b0838272b2754e8e8, type: 3}
+    size: {x: 60, y: 44}
+    pad: {x: 14, y: 4, z: 14, w: 24}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: btn_small_off
+    sprite: {fileID: 21300000, guid: 40ad745097500919331d80a4407d75fd, type: 3}
+    size: {x: 60, y: 44}
+    pad: {x: 14, y: 4, z: 14, w: 24}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: round_menu
+    sprite: {fileID: 21300000, guid: 25cc167007a88ad372f66078dc85702c, type: 3}
+    size: {x: 46, y: 46}
+    pad: {x: 2, y: 2, z: 2, w: 6}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: round_close
+    sprite: {fileID: 21300000, guid: 4c18b99d3f288c4586e59cd83c2ad925, type: 3}
+    size: {x: 46, y: 46}
+    pad: {x: 2, y: 2, z: 2, w: 6}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: chip
+    sprite: {fileID: 21300000, guid: ac1ba60de017241472a3823bc803abe5, type: 3}
+    size: {x: 60, y: 36}
+    pad: {x: 2, y: 2, z: 2, w: 5}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: side
+    sprite: {fileID: 21300000, guid: 14afd10c19a80f14647f706850df3ea8, type: 3}
+    size: {x: 78, y: 84}
+    pad: {x: 16, y: 4, z: 16, w: 28}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: badge_red
+    sprite: {fileID: 21300000, guid: 5ebbd8da83a28d3507f56d2af028c231, type: 3}
+    size: {x: 30, y: 30}
+    pad: {x: 5, y: 3, z: 5, w: 7}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: badge_green
+    sprite: {fileID: 21300000, guid: 63b55b6e40b0de23a13e663199f5f57c, type: 3}
+    size: {x: 30, y: 30}
+    pad: {x: 5, y: 3, z: 5, w: 7}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: badge_buy
+    sprite: {fileID: 21300000, guid: 6b35d124eca87023f5a7fd17a212e3d5, type: 3}
+    size: {x: 30, y: 30}
+    pad: {x: 5, y: 3, z: 5, w: 7}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: goals
+    sprite: {fileID: 21300000, guid: d311f70bce2eb8bccf962a792ca169fc, type: 3}
+    size: {x: 100, y: 78}
+    pad: {x: 18, y: 8, z: 18, w: 24}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: moves
+    sprite: {fileID: 21300000, guid: e7d1cf37058ce54a1da203841e0e5d3a, type: 3}
+    size: {x: 78, y: 78}
+    pad: {x: 18, y: 8, z: 18, w: 24}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: tool
+    sprite: {fileID: 21300000, guid: f665d806a0162a376e661dbe73a44e28, type: 3}
+    size: {x: 74, y: 70}
+    pad: {x: 2, y: 2, z: 2, w: 7}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: tool_on
+    sprite: {fileID: 21300000, guid: 22927dbb09684d014c1228a994dca4bf, type: 3}
+    size: {x: 74, y: 70}
+    pad: {x: 2, y: 2, z: 2, w: 7}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: shelf
+    sprite: {fileID: 21300000, guid: 1635756613f749389619f388dfaf545b, type: 3}
+    size: {x: 810, y: 200}
+    pad: {x: 0, y: 16, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: sheet
+    sprite: {fileID: 21300000, guid: 3bcdc86aa38e061f13576671fa97f1a8, type: 3}
+    size: {x: 200, y: 200}
+    pad: {x: 40, y: 12, z: 40, w: 54}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: sheet_head
+    sprite: {fileID: 21300000, guid: a7f6c43d0a9b9a4a3aeccf76ef3b944e, type: 3}
+    size: {x: 346, y: 54}
+    pad: {x: 0, y: 0, z: 0, w: 20}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: pre
+    sprite: {fileID: 21300000, guid: 01d9620ccda9a05fde95064a651faa4d, type: 3}
+    size: {x: 76, y: 76}
+    pad: {x: 2, y: 2, z: 2, w: 5}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: pre_on
+    sprite: {fileID: 21300000, guid: 3ba79ed4dcc7934458549363b3c651b4, type: 3}
+    size: {x: 76, y: 76}
+    pad: {x: 2, y: 2, z: 2, w: 5}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: say
+    sprite: {fileID: 21300000, guid: b16be3ffe3631786eea624c5af0e969f, type: 3}
+    size: {x: 60, y: 60}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: say_tail
+    sprite: {fileID: 21300000, guid: 4a56bb0e21f34278b09ce6e7a08e99e8, type: 3}
+    size: {x: 24, y: 14}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: pill
+    sprite: {fileID: 21300000, guid: cede742e42a59f058b3539bfafb70057, type: 3}
+    size: {x: 48, y: 38}
+    pad: {x: 0, y: 0, z: 0, w: 3}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: prize
+    sprite: {fileID: 21300000, guid: add39a6814590beae4b211d4fc73c06c, type: 3}
+    size: {x: 60, y: 60}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: bonus_bg
+    sprite: {fileID: 21300000, guid: 679554b298f43f699fec6ae1f20329d1, type: 3}
+    size: {x: 520, y: 740}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: arena
+    sprite: {fileID: 21300000, guid: c60ee7be3391ecfb2ddf3144352b9c7d, type: 3}
+    size: {x: 80, y: 460}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: card
+    sprite: {fileID: 21300000, guid: 11641f860bf38133483af5a16ba31df7, type: 3}
+    size: {x: 100, y: 100}
+    pad: {x: 4, y: 4, z: 4, w: 11}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: card_open
+    sprite: {fileID: 21300000, guid: 8f1d5c7255332b226ef56201185f96d6, type: 3}
+    size: {x: 100, y: 100}
+    pad: {x: 4, y: 4, z: 4, w: 11}
+    at: {x: 0, y: 0}
+    sliced: 1
+  - name: disc
+    sprite: {fileID: 21300000, guid: 00fecf13aa48934944b4c2e1e1cf3198, type: 3}
+    size: {x: 300, y: 300}
+    pad: {x: 6, y: 6, z: 6, w: 6}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: pointer
+    sprite: {fileID: 21300000, guid: 4e6d3407457c8eaf2fd5dd8720597c48, type: 3}
+    size: {x: 30, y: 28}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: hog_joy
+    sprite: {fileID: 21300000, guid: b8c22fbd956522fd0cdd760716b4b7f3, type: 3}
+    size: {x: 200, y: 220}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: hog_sad
+    sprite: {fileID: 21300000, guid: 9b35dbad0f7c8f341b8369f282cbca3b, type: 3}
+    size: {x: 200, y: 220}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: hog_body
+    sprite: {fileID: 21300000, guid: b5fa67605f2a7900d65ff344e1942308, type: 3}
+    size: {x: 200, y: 220}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: hog_eyes
+    sprite: {fileID: 21300000, guid: 17b46c3b453129e62db0d918fba30df8, type: 3}
+    size: {x: 200, y: 220}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: hog_arm
+    sprite: {fileID: 21300000, guid: cb70150f2695b4aea2541658561719a9, type: 3}
+    size: {x: 200, y: 220}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: wing_orange
+    sprite: {fileID: 21300000, guid: 316f10ad5e36389f286e9f29b82901bc, type: 3}
+    size: {x: 32, y: 48}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: wing_blue
+    sprite: {fileID: 21300000, guid: 486530a2eba893fde8e33b1650b7a736, type: 3}
+    size: {x: 32, y: 48}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: wing_pink
+    sprite: {fileID: 21300000, guid: c078f7697b974c0b8181875c43bc8ed9, type: 3}
+    size: {x: 32, y: 48}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: garden
+    sprite: {fileID: 21300000, guid: 9beea5bc4db80d900f8335ed85de523b, type: 3}
+    size: {x: 390, y: 844}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: it_path
+    sprite: {fileID: 21300000, guid: 9071afc7f53b6b70ee09d704aff0d58d, type: 3}
+    size: {x: 247, y: 445}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 68, y: 399}
+    sliced: 0
+  - name: it_bed
+    sprite: {fileID: 21300000, guid: 326ef4a132953ca6498465725e35a5fe, type: 3}
+    size: {x: 390, y: 97}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 611}
+    sliced: 0
+  - name: it_bench
+    sprite: {fileID: 21300000, guid: 710ac194e9a3bdb852fc8f4e6ddda426, type: 3}
+    size: {x: 132, y: 87}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 2, y: 512}
+    sliced: 0
+  - name: it_tree
+    sprite: {fileID: 21300000, guid: 859da080891dd84ecf4d99b76108c746, type: 3}
+    size: {x: 127, y: 174}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 263, y: 441}
+    sliced: 0
+  - name: it_fount
+    sprite: {fileID: 21300000, guid: fe8498fc77d416c918c40d4c00281567, type: 3}
+    size: {x: 164, y: 153}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 117, y: 402}
+    sliced: 0
+  - name: it_lamp
+    sprite: {fileID: 21300000, guid: 018b8a92b05735a8231cdffbb98bc431, type: 3}
+    size: {x: 262, y: 168}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 64, y: 448}
+    sliced: 0
+  - name: it_green
+    sprite: {fileID: 21300000, guid: 0f2ae9697ad6ca81d6480d65805e773c, type: 3}
+    size: {x: 158, y: 165}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 324}
+    sliced: 0
+  - name: it_gaz
+    sprite: {fileID: 21300000, guid: 41a71c758438a4eaf9f2ab890d220fed, type: 3}
+    size: {x: 144, y: 182}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 246, y: 310}
+    sliced: 0
+  - name: it_garl
+    sprite: {fileID: 21300000, guid: bcc4bf49b2124eeebb24e7ab9c5a7812, type: 3}
+    size: {x: 390, y: 89}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 304}
+    sliced: 0
+  - name: it_ball
+    sprite: {fileID: 21300000, guid: f9bfe4cdc54018479de807c80e18d366, type: 3}
+    size: {x: 108, y: 158}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 10, y: 156}
+    sliced: 0
+  - name: weed_bed
+    sprite: {fileID: 21300000, guid: 47e67761855b51b6ef0a838913887d24, type: 3}
+    size: {x: 390, y: 64}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 634}
+    sliced: 0
+  - name: weed_bench
+    sprite: {fileID: 21300000, guid: d8ed73820b12b7295b470d2647e8abec, type: 3}
+    size: {x: 90, y: 52}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 24, y: 538}
+    sliced: 0
+  - name: weed_tree
+    sprite: {fileID: 21300000, guid: cb9ec6ea48317f9b0c06b69278c95d80, type: 3}
+    size: {x: 84, y: 66}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 292, y: 543}
+    sliced: 0
+  - name: weed_fount
+    sprite: {fileID: 21300000, guid: 1d373659d31fa0667e73727c95e1e4b8, type: 3}
+    size: {x: 124, y: 67}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 133, y: 478}
+    sliced: 0
+  - name: weed_green
+    sprite: {fileID: 21300000, guid: bd56c557f4bae48aba8e75021532094d, type: 3}
+    size: {x: 144, y: 92}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 2, y: 396}
+    sliced: 0
+  - name: weed_gaz
+    sprite: {fileID: 21300000, guid: 2bfe24a9510fc29c92b64cefe2514bd6, type: 3}
+    size: {x: 132, y: 58}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 256, y: 433}
+    sliced: 0
+  - name: cloud0
+    sprite: {fileID: 21300000, guid: 1fa70ad9132a1d7ff9e9697ba58068c1, type: 3}
+    size: {x: 125, y: 86}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 85}
+    sliced: 0
+  - name: cloud1
+    sprite: {fileID: 21300000, guid: c90df330d6434b70a3df2097e602adf5, type: 3}
+    size: {x: 108, y: 75}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 253, y: 183}
+    sliced: 0
+  - name: cloud2
+    sprite: {fileID: 21300000, guid: 0275aa1df7b051b9d97ec1f943998860, type: 3}
+    size: {x: 88, y: 64}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 127, y: 53}
+    sliced: 0
+  - name: title
+    sprite: {fileID: 21300000, guid: 511a514bdd374050fd2a65e801168d51, type: 3}
+    size: {x: 367, y: 138}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 10, y: 90}
+    sliced: 0
+  - name: pin
+    sprite: {fileID: 21300000, guid: 2b17f1c3498b1a81f371f0e99794e3f5, type: 3}
+    size: {x: 86, y: 95}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 95, y: 609}
+    sliced: 0
+  - name: game_bg
+    sprite: {fileID: 21300000, guid: bd31ebea73f46bf185152aa6f2094a4c, type: 3}
+    size: {x: 390, y: 844}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  - name: check
+    sprite: {fileID: 21300000, guid: 16a45184307c1e0bc0a50ed68c0f92da, type: 3}
+    size: {x: 30, y: 26}
+    pad: {x: 0, y: 0, z: 0, w: 0}
+    at: {x: 0, y: 0}
+    sliced: 0
+  sounds:
+  - {fileID: 8300000, guid: 5daed55a3c11fbb20fc8603616e654b2, type: 3}
+  - {fileID: 8300000, guid: 7e7d318da8e87cb135fddf8afdfe959b, type: 3}
+  - {fileID: 8300000, guid: 0aa0f18a93dc8db3ab54c48af223e050, type: 3}
+  - {fileID: 8300000, guid: 7c5629bfbce4476fafd55f079eb54540, type: 3}
+  - {fileID: 8300000, guid: 950463da355e93151cad059a889ba174, type: 3}
+  - {fileID: 8300000, guid: 52a2c8169f16133567e448132fcfd690, type: 3}
+  - {fileID: 8300000, guid: 607a549e0e1f0295328121cd94d71efb, type: 3}
+  - {fileID: 8300000, guid: d9be50f468bac46be8da72c64ad449c0, type: 3}
+  - {fileID: 8300000, guid: 17a299f6380cf72bee0267980ccf2506, type: 3}
+  - {fileID: 8300000, guid: 3282189f26de72e688b97d2ba20cd970, type: 3}
+  - {fileID: 8300000, guid: 26115ba6cc4f16136c41e6b26072b9c8, type: 3}
+  - {fileID: 8300000, guid: d9f56b0a2c1fdfe44e063e4b04c321e5, type: 3}
+  - {fileID: 8300000, guid: ac3cd660f8b012bf3265be6238054b6b, type: 3}
+  - {fileID: 8300000, guid: 940349bef0ea1faac2aa55c6de29269e, type: 3}
+  - {fileID: 8300000, guid: d49e7fe5998d1ac0bdafc261b871a231, type: 3}
+  - {fileID: 8300000, guid: 88487371dc8b774e2cd80190c435faf7, type: 3}
+  - {fileID: 8300000, guid: d1dd31da41a41ca19fc6e01a611880ab, type: 3}
+  - {fileID: 8300000, guid: 8bdccd3ef42211ba661adce44e22e4b9, type: 3}
+  - {fileID: 8300000, guid: bcca2c3f92dbeb7a2555d00d46953c11, type: 3}
+  - {fileID: 8300000, guid: 3b7a7c98f75dd7edc0d1227ef51be874, type: 3}
+  - {fileID: 8300000, guid: f88f47360de2824c26b06cf0da09e457, type: 3}
+  - {fileID: 8300000, guid: e800a9c1469447e008e75a46411decc0, type: 3}
+  medium: {fileID: 12800000, guid: 17aaafddbf677ccfcc439043fe3354e4, type: 3}
+  bold: {fileID: 12800000, guid: ac1aabfe2392df7763f27d6edc9d5cf7, type: 3}
+  extraBold: {fileID: 12800000, guid: 5def8c1a4bd0b36210707f15cefbc77b, type: 3}
+  black: {fileID: 12800000, guid: 0555b1645845deaee69db89e1485c924, type: 3}
+  levels: {fileID: 4900000, guid: ad9b6d192d4cda7ede915a2bcea16cd3, type: 3}
+  flies:
+  - seconds: 19
+    points:
+    - 60
+    - 480
+    - 73
+    - 469
+    - 87
+    - 462
+    - 104
+    - 460
+    - 120
+    - 463
+    - 135
+    - 468
+    - 151
+    - 474
+    - 167
+    - 478
+    - 183
+    - 480
+    - 199
+    - 478
+    - 214
+    - 471
+    - 228
+    - 462
+    - 241
+    - 451
+    - 254
+    - 442
+    - 268
+    - 433
+    - 283
+    - 426
+    - 298
+    - 421
+    - 315
+    - 419
+    - 330
+    - 424
+    - 342
+    - 436
+    - 348
+    - 451
+    - 351
+    - 467
+    - 351
+    - 484
+    - 350
+    - 500
+    - 347
+    - 516
+    - 341
+    - 531
+    - 332
+    - 545
+    - 321
+    - 558
+    - 308
+    - 568
+    - 294
+    - 576
+    - 279
+    - 583
+    - 263
+    - 588
+    - 247
+    - 591
+    - 231
+    - 593
+    - 214
+    - 594
+    - 198
+    - 593
+    - 182
+    - 590
+    - 166
+    - 586
+    - 150
+    - 580
+    - 136
+    - 573
+    - 123
+    - 563
+    - 111
+    - 551
+    - 98
+    - 541
+    - 84
+    - 533
+    - 69
+    - 526
+    - 53
+    - 520
+    - 44
+    - 509
+    - 51
+    - 494
+  - seconds: 25
+    points:
+    - 330
+    - 620
+    - 320
+    - 606
+    - 313
+    - 590
+    - 309
+    - 573
+    - 307
+    - 555
+    - 307
+    - 538
+    - 306
+    - 520
+    - 305
+    - 503
+    - 301
+    - 486
+    - 294
+    - 470
+    - 283
+    - 456
+    - 269
+    - 445
+    - 254
+    - 437
+    - 238
+    - 430
+    - 222
+    - 423
+    - 206
+    - 417
+    - 189
+    - 412
+    - 172
+    - 407
+    - 155
+    - 404
+    - 138
+    - 402
+    - 120
+    - 403
+    - 103
+    - 406
+    - 87
+    - 412
+    - 73
+    - 422
+    - 62
+    - 436
+    - 56
+    - 452
+    - 54
+    - 470
+    - 57
+    - 487
+    - 63
+    - 503
+    - 72
+    - 519
+    - 82
+    - 533
+    - 94
+    - 545
+    - 107
+    - 557
+    - 122
+    - 566
+    - 138
+    - 574
+    - 154
+    - 580
+    - 172
+    - 582
+    - 189
+    - 582
+    - 206
+    - 579
+    - 224
+    - 578
+    - 241
+    - 580
+    - 258
+    - 585
+    - 274
+    - 592
+    - 289
+    - 600
+    - 304
+    - 609
+    - 319
+    - 619
+    - 333
+    - 629
+    - 341
+    - 633
+  - seconds: 22
+    points:
+    - 100
+    - 330
+    - 112
+    - 322
+    - 124
+    - 316
+    - 138
+    - 313
+    - 152
+    - 313
+    - 166
+    - 315
+    - 180
+    - 318
+    - 194
+    - 322
+    - 208
+    - 325
+    - 221
+    - 328
+    - 235
+    - 331
+    - 250
+    - 332
+    - 264
+    - 331
+    - 278
+    - 328
+    - 291
+    - 324
+    - 304
+    - 318
+    - 317
+    - 314
+    - 331
+    - 313
+    - 344
+    - 319
+    - 353
+    - 329
+    - 358
+    - 342
+    - 360
+    - 356
+    - 359
+    - 371
+    - 356
+    - 384
+    - 351
+    - 397
+    - 343
+    - 410
+    - 334
+    - 420
+    - 323
+    - 429
+    - 311
+    - 436
+    - 298
+    - 441
+    - 284
+    - 443
+    - 269
+    - 443
+    - 255
+    - 442
+    - 241
+    - 441
+    - 227
+    - 438
+    - 214
+    - 435
+    - 200
+    - 432
+    - 186
+    - 427
+    - 173
+    - 423
+    - 160
+    - 417
+    - 147
+    - 411
+    - 135
+    - 404
+    - 123
+    - 397
+    - 111
+    - 389
+    - 101
+    - 379
+    - 93
+    - 368
+    - 88
+    - 354
+    - 91
+    - 341
