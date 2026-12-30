@@ -14,6 +14,7 @@ public static class Program
     public static int Main(string[] args)
     {
         string root = args.Length > 0 ? args[0] : ".", output = args.Length > 1 ? args[1] : "preview";
+        if (args.Length > 2 && args[2] == "store") { Store(root, output, "phone", 1170, 2532, 141, 102); Store(root, output, "tablet", 1668, 2224, 48, 40); return problems == 0 ? 0 : 1; }
         Tour(new Player(root, output, 1170, 2532, 141, 102), "phone");
         Sizes(root, output);
         PlayMany(root, output);
@@ -90,6 +91,23 @@ public static class Program
         }
         Bonuses(root, output);
         Losing(root, output);
+    }
+
+    /// <summary>Кадры, из которых tools/make-store-shots.mjs собирает картинки для магазинов.</summary>
+    private static void Store(string root, string output, string name, int w, int h, int top, int bottom)
+    {
+        Player Open(Action<SaveData> change) { var x = new Player(root, output, w, h, top, bottom, Save(d => { d.coins = 1240; d.stars = 3; change(d); })); x.Wait(1); return x; }
+        void Start(Player x) { x.Press("Играть"); x.Wait(.4f); x.Press("Играть"); x.Wait(3); }
+
+        var p = Open(d => { d.level = 24; foreach (var t in Progress.Garden) d.built.Add(t.Id); });
+        p.Shot(name + "-garden");
+        p = Open(d => { d.level = 24; d.streak = 3; }); Start(p); p.Shot(name + "-level");
+        var m = Match(p);
+        int bomb = Enumerable.Range(0, Board.Size).First(k => m.Board.Tiles[k] != null && m.Board.Tiles[k].Special == Special.Bomb);
+        p.Touch(Cell(p, bomb)); p.Wait(.2f); p.Shot(name + "-blast");
+        p = Open(d => d.level = 20); Start(p); p.Shot(name + "-hard");
+        p = Open(d => { }); p.App.BonusMenu(); p.Wait(.4f); p.Press("Колесо дня"); p.Wait(.6f); p.Shot(name + "-wheel");
+        p = Open(d => { }); p.App.BonusMenu(); p.Wait(.4f); p.Press("Тренировка: Сундуки"); p.Wait(.6f); p.Shot(name + "-chests");
     }
 
     private static void Boosters(Player p)

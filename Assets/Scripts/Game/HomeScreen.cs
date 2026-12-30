@@ -39,14 +39,17 @@ namespace Match3.Game
             var data = app.Progress.Data;
 
             var cover = App.Cover(f);
-            scene = Ui.Node("scene", root, cover.x + (cover.width - 390) / 2, cover.y + (cover.height - 844) / 2, 390, 844);
-            scene.localScale = new Vector3(cover.width / 390, cover.width / 390, 1);
+            // на широком экране сад не помещается по высоте: срезается больше неба и меньше тропинки с ёжиком
+            float zoom = cover.width / 390, top = cover.y * 1.6f;
+            scene = Ui.Node("scene", root, cover.x + (cover.width - 390) / 2, top + (cover.height - 844) / 2, 390, 844);
+            scene.localScale = new Vector3(zoom, zoom, 1);
             Ui.Picture(scene, "garden", 0, 0, 390, 844);
             // порядок как на рисунке: дальнее раньше ближнего
             foreach (string id in new[] { "ball", "path", "garl", "green", "gaz", "fount", "bench", "tree", "lamp", "bed" }) AddItem(id, fresh);
             for (int i = 0; i < 3; i++) AddCloud(i);
             for (int i = 0; i < 3; i++) AddSmoke(i / 3f);
-            Drawn("title");
+            var title = app.Assets.Find("title");
+            Ui.Picture(scene, "title", title.at.x, Mathf.Max(title.at.y, (f.Top + 62 - top) / zoom), title.size.x, title.size.y); // под звёздами и монетами
             AddPins();
             hog = Hog.Create(scene, HogMood.Hello, 172, 590, 116, true);
             hog.GetChild(0).gameObject.AddComponent<PressButton>().Clicked = Talk;
